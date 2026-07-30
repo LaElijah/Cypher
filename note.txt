@@ -1,4 +1,91 @@
 
 
 
-- 
+
+GUI Features Planned
+
+Quick prototyping with a basic model creator in the engine so
+i can make boxes, simple shapes, and edit already imported models maybe?
+
+Project Panel
+
+Detail: 
+
+Connected to resource manager 
+Shows every resource loaded into a project, and whats attached to 
+the project file for future auto loading for example 
+
+
+A simple project where a camera looks through the loaded cabin. The project file can have a json file with different sections where it can house assets such as: models, scripts, shaders, textures etc. 
+
+This project in particular could have a json file that looks like this
+
+
+{
+    metadata: {
+        name: String,
+	last_changed: Date,
+        date_created: Date,
+    },
+
+    assets: {
+        models: [
+        {
+            name: String ("cabin"),
+	    size: Number,
+	    path: String
+	}
+	]
+
+    }
+}
+
+Now when loaded into the resource manager at engine start time, it can crawl through the assets and load them into memory and place options to put them in the scene in the associated panels 
+
+How to implement: 
+
+Sections: 
+
+Folder list of asset types
+Display section of actual assets in a selected folder. 
+
+In memory tree representation of assets (for each folder) on save, save data accordingly to project assets. Component has its own function to create json to put into project file. 
+
+
+How do i autocreate icons for models and textures? should i have a staging feature that could be resued for the inspector? 
+
+
+Scene/Game panel  
+
+
+
+Scene Panel vs Game panel is Building Project Vs Game Project
+
+
+Scene Panel can play systems but has them paused by default so that 
+the user can freely edit.
+
+The Game Panel which replaces the Scene panel when play is pressed must use (atleast) one camera that is loaded into the scene and is representative of the finsihed product. Systems play like normal. 
+
+
+It seems as though the defining difference between scene mode and game mode is that one, the systems are playing in game mode, and two, the Scene Panel reverts to default values found in the project file, i could load it into memory though. 
+
+
+It would be smart to make a new camera type that works with dragging and blender like controls. 
+
+Player Camera vs Editor Camera?
+
+
+
+Hierarchy Window
+
+Unlike the Project window, this shows all the loaded instances. Clicking on one allows us to edit the specific entity properties and build greater entities in one with additional properties, like attaching a camera to a specific mesh and whatnot
+
+
+Inspector window
+Manages entity properties and shows the model (if its a model) in a neutral context. 
+
+
+Staging window feature. 
+
+Staging window either gets a bounding box of a given model and adjusts 

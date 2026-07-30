@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Text.Json;
 
 namespace Services
 {
@@ -11,6 +12,24 @@ namespace Services
             InitializeFolders();
         }
 
+	public static string GetDefaultProjectName()
+	{
+	    int defaultIndex = 0;
+	    while 
+	    (
+	        File.Exists
+	        (
+		    Path.Combine
+		    (
+		        ProjectsPath, 
+			"project_" + defaultIndex + ".meta"
+		    )
+		)
+	    ) ++defaultIndex;
+
+	    return "project_" + defaultIndex;
+	}
+
         public static string ProjectsPath => Path.GetFullPath
         (
             Path.Combine(Path.GetDirectoryName(Environment.ProcessPath)!, "../../../../cypher-engine/Projects")
@@ -18,18 +37,24 @@ namespace Services
 
 
 
-        public static bool AddProject(string name)
+        public static bool AddProject(MetaFile metaFile)
         {
-            string path = Path.Combine(ProjectsPath, name);
+            string metaPath = Path.Combine(ProjectsPath, metaFile.Name + ".meta");
 
-            if (Directory.Exists(path))
+            if (File.Exists(metaFile.DirectoryPath))
             {
                 return false;
             }
             else
             {
-                Directory.CreateDirectory(path);
+                Directory.CreateDirectory(metaFile.DirectoryPath);
 
+
+                File.WriteAllText
+		(
+		    metaPath, 
+		    JsonSerializer.Serialize(metaFile)
+		);
                 return true;
             }
 
