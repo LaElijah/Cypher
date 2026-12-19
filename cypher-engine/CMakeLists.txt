@@ -74,7 +74,7 @@ FetchContent_Declare(
 FetchContent_Declare(
   imgui
   GIT_REPOSITORY https://github.com/ocornut/imgui.git
-  GIT_TAG master
+  GIT_TAG docking
 )
 
 
@@ -129,6 +129,9 @@ add_executable(
     imgui/backends/imgui_impl_glfw.cpp
     imgui/backends/imgui_impl_opengl3.cpp
 )
+
+target_compile_definitions(Cypher PRIVATE GLFW_INCLUDE_NONE)
+
 
 set_target_properties(Cypher PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"

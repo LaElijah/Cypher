@@ -3,13 +3,13 @@
 
 # compile C with /usr/bin/cc
 # compile CXX with /usr/bin/c++
-C_DEFINES = 
+C_DEFINES = -DGLFW_INCLUDE_NONE
 
 C_INCLUDES = -I/home/personal/Projects/Cypher/cypher-engine/imgui -I/home/personal/Projects/Cypher/cypher-engine/imgui/backends -I/home/personal/Projects/Cypher/cypher-engine/external/IconFontCppHeaders -I/home/personal/Projects/Cypher/_deps/json-src/include -I/home/personal/Projects/Cypher/_deps/assimp-src/code/../include -I/home/personal/Projects/Cypher/_deps/assimp-build/code/../include -I/home/personal/Projects/Cypher/_deps/glfw-src/include -I/home/personal/Projects/Cypher/_deps/glm-src
 
 C_FLAGS = 
 
-CXX_DEFINES = 
+CXX_DEFINES = -DGLFW_INCLUDE_NONE
 
 CXX_INCLUDES = -I/home/personal/Projects/Cypher/cypher-engine/imgui -I/home/personal/Projects/Cypher/cypher-engine/imgui/backends -I/home/personal/Projects/Cypher/cypher-engine/external/IconFontCppHeaders -I/home/personal/Projects/Cypher/_deps/json-src/include -I/home/personal/Projects/Cypher/_deps/assimp-src/code/../include -I/home/personal/Projects/Cypher/_deps/assimp-build/code/../include -I/home/personal/Projects/Cypher/_deps/glfw-src/include -I/home/personal/Projects/Cypher/_deps/glm-src
 

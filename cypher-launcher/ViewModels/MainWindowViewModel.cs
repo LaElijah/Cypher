@@ -12,7 +12,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         LoadProjects();
     }
-    public static ObservableCollection<ProjectItem> Projects {get; } = new();
+    public static ObservableCollection<ProjectItem> Projects { get; } = new();
 
 
     public static void LoadProjects()
@@ -21,8 +21,8 @@ public partial class MainWindowViewModel : ViewModelBase
         foreach (var dir in Directory.GetDirectories(AppPaths.ProjectsPath))
             Projects.Add(new ProjectItem
             (
-                Path.GetFileName(dir), 
-                File.GetLastWriteTime(dir).ToString(), 
+                Path.GetFileName(dir),
+                File.GetLastWriteTime(dir).ToString(),
                 TimeAgo(File.GetLastWriteTime(dir)),
                 SizeMagnitude(GetFileSize(new DirectoryInfo(dir))),
                 dir
@@ -31,7 +31,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private static string SizeMagnitude(long size)
     {
-        long div = 1; 
+        long div = 1;
         string label = "B";
 
         if (size >= (1000 * 1000 * 1000))
@@ -112,15 +112,15 @@ public partial class MainWindowViewModel : ViewModelBase
             size += GetFileSize(di);
         }
 
-        return size; 
+        return size;
     }
 
 }
 
 public record ProjectItem
 (
-    string Name, 
-    string LastModified, 
+    string Name,
+    string LastModified,
     string TimeAgo,
     string Size,
     string Path

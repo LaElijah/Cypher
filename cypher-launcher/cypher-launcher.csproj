@@ -23,4 +23,11 @@
     </PackageReference>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.1" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Projects/**" />
+    <EmbeddedResource Remove="Projects/**" />
+    <None Remove="Projects/**" />
+  </ItemGroup>
+  
 </Project>

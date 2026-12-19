@@ -6,33 +6,29 @@ namespace Services
 {
     public static class AppPaths
     {
-        
+
         public static void Initialize()
         {
             InitializeFolders();
         }
 
-	public static string GetDefaultProjectName()
-	{
-	    int defaultIndex = 0;
-	    while 
-	    (
-	        File.Exists
-	        (
-		    Path.Combine
-		    (
-		        ProjectsPath, 
-			"project_" + defaultIndex + ".meta"
-		    )
-		)
-	    ) ++defaultIndex;
+        public static string GetDefaultProjectName()
+        {
+            int defaultIndex = 0;
+            while
+            (
+                File.Exists(Path.Combine(ProjectsPath,
+                "project_" + defaultIndex + ".meta"
+                )
+            )
+            ) ++defaultIndex;
 
-	    return "project_" + defaultIndex;
-	}
+            return "project_" + defaultIndex;
+        }
 
         public static string ProjectsPath => Path.GetFullPath
         (
-            Path.Combine(Path.GetDirectoryName(Environment.ProcessPath)!, "../../../../cypher-engine/Projects")
+            Path.Combine(Path.GetDirectoryName(Environment.ProcessPath)!, "../../../../cypher-launcher/Projects")
         );
 
 
@@ -48,19 +44,20 @@ namespace Services
             else
             {
                 Directory.CreateDirectory(metaFile.DirectoryPath);
+                Directory.CreateDirectory(metaFile.DirectoryPath + "/models");
+                Directory.CreateDirectory(metaFile.DirectoryPath + "/shaders");
+                Directory.CreateDirectory(metaFile.DirectoryPath + "/scripts");
 
-
-                File.WriteAllText
-		(
-		    metaPath, 
-		    JsonSerializer.Serialize(metaFile)
-		);
+                File.WriteAllText(
+            metaPath,
+            JsonSerializer.Serialize(metaFile)
+        );
                 return true;
             }
 
 
         }
-        
+
         private static void InitializeFolders()
         {
             if (!Directory.Exists(ProjectsPath))

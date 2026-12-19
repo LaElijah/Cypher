@@ -1,272 +1,203 @@
 #ifndef SCENE_NODE_H
 #define SCENE_NODE_H
 
-#include <vector>
-#include "Primitives.h"
 #include <glm/glm.hpp>
 #include <memory>
 #include <nlohmann/json.hpp>
+#include <vector>
 
-namespace Graphics
-{
+#include "Primitives.h"
 
-	class SceneNode
-	{
-	public:
-		SceneNode(
-			Graphics::Entity entity,
-			glm::mat4 transform,
-			Graphics::Entity parent)
-		{
-			ENTITY = entity;
-			PARENT = parent;
-			globalTransform = transform;
-		}
+namespace Graphics {
 
-		// Root node constructor
-		SceneNode(glm::mat4 transform = glm::mat4(1.0))
-		{
-			ENTITY = 0;
-			PARENT = 0;
+class SceneNode {
+ public:
+  SceneNode(Graphics::Entity entity, glm::mat4 transform,
+            Graphics::Entity parent) {
+    ENTITY = entity;
+    PARENT = parent;
+    globalTransform = transform;
+  }
 
-			globalTransform = transform;
-		}
+  // Root node constructor
+  SceneNode(glm::mat4 transform = glm::mat4(1.0)) {
+    ENTITY = 0;
+    PARENT = 0;
 
-		static bool updateNode(
-			std::shared_ptr<SceneNode> node,
-			glm::mat4 &parentTransform)
-		{
-			node->globalTransform = node->globalTransform * parentTransform;
-			return true;
-		}
+    globalTransform = transform;
+  }
 
-		static nlohmann::json updateJSON(
-			std::shared_ptr<SceneNode> node,
-			nlohmann::json data)
-		{
+  static bool updateNode(std::shared_ptr<SceneNode> node,
+                         glm::mat4 &parentTransform) {
+    node->globalTransform = node->globalTransform * parentTransform;
+    return true;
+  }
 
+  static nlohmann::json updateJSON(std::shared_ptr<SceneNode> node,
+                                   nlohmann::json data) {
+    return data;
+  }
 
-			return data;
-		}
+  static void signalResponse(Graphics::Entity entity) {
+    if (entities.count(entity) == 0 || entities.at(entity).expired()) return;
 
-		static void signalResponse(Graphics::Entity entity)
-		{
+    entities.at(entity).lock()->dirty = true;
+  }
 
-		    if (entities.count(entity) == 0 || entities.at(entity).expired())
-		        return;
+  nlohmann::json traverse_postorder(
+      std::shared_ptr<SceneNode> node,
+      std::function<nlohmann::json(std::shared_ptr<SceneNode> node,
+                                   nlohmann::json data)>
+          update = updateJSON,
+      glm::mat4 &parentTransform = rootTransform, bool wasDirty = false) {
+    nlohmann::json data;
 
-		    entities.at(entity).lock()->dirty = true;
-		}
+    for (auto child : (node->ENTITY == 0) ? root : node->children) {
+      std::stringstream stream, childStream;
+      stream << "ENTITY-" << child.first;
+      // childStream << "ENTITY-" << child.second->ENTITY;
 
-		nlohmann::json traverse_postorder(
-			std::shared_ptr<SceneNode> node,
-			std::function<
-				nlohmann::json(
-					std::shared_ptr<SceneNode> node,
-					nlohmann::json data)>
-				update = updateJSON,
-			glm::mat4 &parentTransform = rootTransform,
-			bool wasDirty = false)
-		{
+      data[stream.str()]["children"] =
+          traverse_postorder(child.second, update, node->globalTransform,
+                             (node->dirty || wasDirty));
+    }
 
+    if (node->ENTITY != 0) {
+      data = update(node, data);
+    }
 
-			nlohmann::json data;
+    return data;
+  }
 
+  bool traverse_preorder(std::shared_ptr<SceneNode> node,
+                         std::function<bool(std::shared_ptr<SceneNode> node,
+                                            glm::mat4 &parentTransform)>
+                             update = updateNode,
+                         glm::mat4 &parentTransform = rootTransform,
+                         bool wasDirty = false, bool searching = true) {
+    bool changed = false;
+    bool val = false;
+    bool next = false;
 
-			for (auto child : (node->ENTITY == 0) ? root : node->children)
-			{
+    if (node->dirty || wasDirty) {
+      if (node->ENTITY != 0) {
+        next = update(node, parentTransform);
+        changed = true;
+      } else
+        next = searching;
 
-			    std::stringstream stream, childStream;
-				stream << "ENTITY-" << child.first;
-				//childStream << "ENTITY-" << child.second->ENTITY;
+      node->dirty = false;
+      wasDirty = true;
+    }
 
-				data[stream.str()]["children"] = traverse_postorder(
-					child.second,
-					update,
-					node->globalTransform,
-					(node->dirty || wasDirty));
-			}
+    if (next || searching)  // If searching, will iterate through full graph
+      for (auto child : (node->ENTITY == 0) ? root : node->children) {
+        val = traverse_preorder(child.second, update, node->globalTransform,
+                                (node->dirty || wasDirty));
 
-		    if (node->ENTITY != 0)
-		    {
-			    data = update(node, data);
-		    }
+        changed = (val || changed) ? true : false;
+      }
 
-		
-			return data;
-		}
+    return changed;
+  }
 
-		bool traverse_preorder(
-			std::shared_ptr<SceneNode> node,
-			std::function<
-				bool(
-					std::shared_ptr<SceneNode> node,
-					glm::mat4 &parentTransform)>
-				update = updateNode,
-			glm::mat4 &parentTransform = rootTransform,
-			bool wasDirty = false,
-			bool searching = true)
-		{
+  std::vector<std::shared_ptr<Graphics::SceneNode>> getNodes() {
+    std::vector<std::shared_ptr<Graphics::SceneNode>> pointers;
 
-			bool changed = false;
-			bool val = false;
-			bool next = false;
+    for (auto pair : entities) {
+      if (!pair.second.expired())
+        pointers.push_back(pair.second.lock());
+      else
+        entities.erase(pair.first);
+    }
 
-			if (node->dirty || wasDirty)
-			{
+    return pointers;
+  }
 
-				if (node->ENTITY != 0)
-				{
-					next = update(node, parentTransform);
-					changed = true;
-				}
-				else
-					next = searching;
+  void remove(Graphics::Entity entity) {
+    if (validate(entity)) {
+      std::shared_ptr<SceneNode> node = entities.at(entity).lock();
 
-				node->dirty = false;
-				wasDirty = true;
-			}
+      Graphics::Entity parent = node->PARENT;
 
-			if (next || searching) // If searching, will iterate through full graph
-				for (auto child : (node->ENTITY == 0) ? root : node->children)
-				{
-					val = traverse_preorder(
-						child.second,
-						update,
-						node->globalTransform,
-						(node->dirty || wasDirty));
+      if (parent == 0) {
+        root.erase(entity);
+        entities.erase(entity);
+        return;
+      } else if (validate(parent)) {
+        std::shared_ptr<SceneNode> parentNode = entities.at(parent).lock();
+        parentNode->children.erase(entity);
+        entities.erase(entity);
+      }
+    }
+  }
 
-					changed = (val || changed) ? true : false;
-				}
+  // TODO: on destructor, delete entity from componentManager
+  void insert(Graphics::Entity entity, glm::mat4 transform,
+              Graphics::Entity parent) {
+    std::shared_ptr<SceneNode> node =
+        std::make_shared<SceneNode>(entity, transform, parent);
 
-			return changed;
-		}
+    std::weak_ptr<SceneNode> weak = node;
 
-		std::vector<std::shared_ptr<Graphics::SceneNode>> getNodes()
-		{
-			std::vector<std::shared_ptr<Graphics::SceneNode>> pointers;
+    // Is the entity already a scene node
+    if (validate(entity)) {
+      std::cout << "ENTITY: " << entity << " IS ALREADY A SCENE NODE"
+                << std::endl;
+      return;
+    }
 
-			for (auto pair : entities)
-			{
-				if (!pair.second.expired())
-					pointers.push_back(pair.second.lock());
-				else
-					entities.erase(pair.first);
-			}
+    // Is the parent the root
+    else if (parent == 0) {
+      root.insert(std::make_pair(entity, node));
+      entities.insert(std::make_pair(entity, weak));
+      return;
+    }
+    // Does the parent exist in the scene
+    else if (validate(parent)) {
+      entities.at(parent).lock()->children.insert(std::make_pair(entity, node));
+      entities.insert(std::make_pair(entity, weak));
+      return;
+    }
 
-			return pointers;
-		}
+    else {
+      std::cout << "PARENT NOT FOUND IN SCENE" << std::endl;
+      return;
+    }
 
-		void remove(Graphics::Entity entity)
-		{
-			if (validate(entity))
-			{
-				std::shared_ptr<SceneNode> node = entities.at(entity).lock();
+    entities.insert(std::make_pair(entity, weak));
+  }
 
-				Graphics::Entity parent = node->PARENT;
+  bool dirty = true;
+  glm::mat4 globalTransform;
+  size_t ENTITY;
+  size_t PARENT;
 
-				if (parent == 0)
-				{
-					root.erase(entity);
-					entities.erase(entity);
-					return;
-				}
-				else if (validate(parent))
-				{
-					std::shared_ptr<SceneNode> parentNode = entities.at(parent).lock();
-					parentNode->children.erase(entity);
-					entities.erase(entity);
-				}
-			}
-		}
+ protected:
+  std::unordered_map<Graphics::Entity, std::shared_ptr<SceneNode>> children;
 
-		// TODO: on destructor, delete entity from componentManager
-		void insert(
-			Graphics::Entity entity,
-			glm::mat4 transform,
-			Graphics::Entity parent)
-		{
-			std::shared_ptr<SceneNode> node = std::make_shared<SceneNode>
-			(
-			   entity,
-			   transform,
-			   parent
-			);
+ private:
+  bool validate(Graphics::Entity entity) {
+    if (entities.count(entity) == 0) {
+      return false;
+    }
 
-			std::weak_ptr<SceneNode> weak = node;
+    if (entities.at(entity).expired()) {
+      std::cout << "NODE DELETED ALREADY" << std::endl;
+      entities.erase(entity);
+      return false;
+    }
+    return true;
+  }
 
-			// Is the entity already a scene node
-			if (validate(entity))
-			{
-			    std::cout << "ENTITY: " << entity << " IS ALREADY A SCENE NODE" << std::endl;
-			    return;
-			}
+  static inline std::unordered_map<Graphics::Entity, std::shared_ptr<SceneNode>>
+      root;
 
-			// Is the parent the root
-			else if (parent == 0)
-			{
-				root.insert(std::make_pair(entity, node));
-				entities.insert(std::make_pair(entity, weak));
-				return;
-			}
-			// Does the parent exist in the scene
-			else if (validate(parent))
-			{
-				entities.at(parent).lock()->children.insert(std::make_pair(entity, node));
-			entities.insert(std::make_pair(entity, weak));
-				return;
-			}
+  static inline glm::mat4 rootTransform = glm::mat4(1.0f);
 
-			else
-			{
-				std::cout << "PARENT NOT FOUND IN SCENE" << std::endl;
-				return;
-			}
-
-			entities.insert(std::make_pair(entity, weak));
-
-		}
-
-		bool dirty = true;
-		glm::mat4 globalTransform;
-		size_t ENTITY;
-		size_t PARENT;
-
-	protected:
-		std::unordered_map<
-			Graphics::Entity,
-			std::shared_ptr<SceneNode>>
-			children;
-
-	private:
-		bool validate(Graphics::Entity entity)
-		{
-			if (entities.count(entity) == 0)
-			{
-				return false;
-			}
-
-			if (entities.at(entity).expired())
-			{
-				std::cout << "NODE DELETED ALREADY" << std::endl;
-				entities.erase(entity);
-				return false;
-			}
-			return true;
-		}
-
-		static inline std::unordered_map<
-			Graphics::Entity,
-			std::shared_ptr<SceneNode>>
-			root;
-
-		static inline glm::mat4 rootTransform = glm::mat4(1.0f);
-
-		static inline std::unordered_map<
-			Graphics::Entity,
-			std::weak_ptr<SceneNode>>
-			entities;
-	};
-}
+  static inline std::unordered_map<Graphics::Entity, std::weak_ptr<SceneNode>>
+      entities;
+};
+}  // namespace Graphics
 
 #endif

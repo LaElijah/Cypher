@@ -1,57 +1,41 @@
 #ifndef APPLICATION_H
 #define APPLICATION_H
-#include <string> 
-
+#include <string>
 
 namespace Core {
 
+/**
+ * This class handles basic application initialization
+ * and start logic. Implements CRTP to support different
+ * window/context apis.
+ *
+ * Takes in a type matching the inherited subclass to
+ * dispatch function calls to the subclass instance
+ * for polymorphic contexts.
+ *
+ * CURRENTLY SUPPORTED WINDOW API's
+ * - GLFW
+ */
+template <typename T>
+class Application {
+ public:
+  void init() { static_cast<T*>(this)->initImpl(); }
 
+  void start(std::string path) { static_cast<T*>(this)->startImpl(path); }
+};
 
-    /**
-     * This class handles basic application initialization
-     * and start logic. Implements CRTP to support different
-     * window/context apis. 
-     *
-     * Takes in a type matching the inherited subclass to 
-     * dispatch function calls to the subclass instance 
-     * for polymorphic contexts.
-     *
-     * CURRENTLY SUPPORTED WINDOW API's
-     * - GLFW
-     */	
-    template <typename T> 	
-    class Application 
-    {
-	public:
+/**
+ * This class inherits from and passes its own
+ * type to its parent, provides window and context
+ * functionality according to Application interface.
+ */
+class GLFWApplication : public Application<GLFWApplication> {
+ public:
+  void initImpl();
 
-            void init()
-	    {
-	        static_cast<T*>(this)->initImpl(); 
-	    }
-
-            void start(std::string path)
-	    {
-	        static_cast<T*>(this)->startImpl(path); 
-	    }	    
-    };
-
-
-    /**
-     * This class inherits from and passes its own 
-     * type to its parent, provides window and context
-     * functionality according to Application interface.
-     */
-    class GLFWApplication : public Application<GLFWApplication>
-    {
-        public: 
-	    void initImpl();
-
-	    /**
-	     * Starts the application 
-	     */
-	    void startImpl(std::string path);	
-    };
-}
-
+  // Starts the application
+  void startImpl(std::string path);
+};
+}  // namespace Core
 
 #endif

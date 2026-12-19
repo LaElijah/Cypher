@@ -56,6 +56,8 @@ public partial class MainWindow : Window
                 UseShellExecute = true
             };
 
+
+
             startInfo.ArgumentList.Add(path);
 
             Process? engineProcess = Process.Start(startInfo);

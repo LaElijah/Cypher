@@ -7,12 +7,12 @@
 
 Graphics::Mesh::Mesh
 (
-    std::vector<Graphics::Vertex> 
-    vertices, std::vector<unsigned int> indices, 
+    std::vector<Graphics::Vertex>
+    vertices, std::vector<unsigned int> indices,
     std::vector<Graphics::TextureInfo> textures
 )
 {
-    m_Vertices = vertices; 
+    m_Vertices = vertices;
     m_Indices = indices;
     m_Textures = textures;
 }
@@ -44,7 +44,7 @@ std::vector<Graphics::TextureInfo>& Graphics::Mesh::getTextures()
 
 
 
-std::string& Graphics::Mesh::getShaderName() 
+std::string& Graphics::Mesh::getShaderName()
 {
     return ShaderName;
 }
