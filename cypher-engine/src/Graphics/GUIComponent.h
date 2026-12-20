@@ -14,10 +14,6 @@
 // abstract class
 
 namespace Graphics {
-/*
- * NOTE: GUI Components use virtual functions as I
- * dont expect high performance out of my debug menu
- */
 
 /**
  * This class provides an interface for subclasses
@@ -25,6 +21,7 @@ namespace Graphics {
  * functionality to easily be renderable to the GUI.
  *
  */
+
 class GUIComponent {
  public:
   GUIComponent(std::string name);
@@ -33,8 +30,62 @@ class GUIComponent {
   virtual void draw() = 0;
   virtual void handleInput() = 0;
 
+  template <typename T, typename Owner>
+  std::shared_ptr<std::unordered_map<std::string, T>> getState() {
+    std::string requestedType = std::type_index(typeid(T)).name();
+    std::string requestedOwner = std::type_index(typeid(Owner)).name();
+
+    auto state =
+        std::static_pointer_cast<
+            std::unordered_map<std::string, std::shared_ptr<void>>>(
+            managed_state)
+            ->try_emplace(
+                requestedType,
+                std::make_shared<std::unordered_map<
+                    std::string,
+                    std::shared_ptr<std::unordered_map<std::string, T>>>>())
+            .first->second;
+
+    return std::static_pointer_cast<std::unordered_map<
+        std::string, std::shared_ptr<std::unordered_map<std::string, T>>>>(
+               state)
+        ->try_emplace(requestedOwner,
+                      std::make_shared<std::unordered_map<std::string, T>>())
+        .first->second;
+  }
+
+  template <typename T>
+  std::shared_ptr<std::unordered_map<std::string, T>> getState() {
+    std::string requestedType = std::type_index(typeid(T)).name();
+    std::string requestedOwner = std::type_index(typeid(*this)).name();
+
+    auto state =
+        std::static_pointer_cast<
+            std::unordered_map<std::string, std::shared_ptr<void>>>(
+            managed_state)
+            ->try_emplace(
+                requestedType,
+                std::make_shared<std::unordered_map<
+                    std::string,
+                    std::shared_ptr<std::unordered_map<std::string, T>>>>())
+            .first->second;
+
+    return std::static_pointer_cast<std::unordered_map<
+        std::string, std::shared_ptr<std::unordered_map<std::string, T>>>>(
+               state)
+        ->try_emplace(requestedOwner,
+                      std::make_shared<std::unordered_map<std::string, T>>())
+        .first->second;
+  }
+
  protected:
   std::string Name;
+
+  // Memory functions:
+
+ private:
+  inline static std::shared_ptr<void> managed_state = std::make_shared<
+      std::unordered_map<std::string, std::shared_ptr<void>>>();
 };
 
 class InspectorWindow : public GUIComponent {

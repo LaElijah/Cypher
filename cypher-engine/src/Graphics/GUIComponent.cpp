@@ -32,13 +32,22 @@ void Graphics::InspectorWindow::handleInput() {}
 void Graphics::InspectorWindow::draw() {
   ImGui::Begin(Name.c_str());
 
-  ImGui::Text("Hey");
+  auto hierarchyState = getState<std::string, Graphics::HierarchyWindow>();
+
+  // Entity Name
+  auto it = hierarchyState->find("selected_entity");
+  if (it != hierarchyState->end() && !it->second.empty()) {
+    if (it->second.compare("1000") != 0) {
+      ImGui::Text(it->second.c_str());
+
+      // Entity ID
+      it = hierarchyState->find("selected_entity_id");
+      if (it != hierarchyState->end() && !it->second.empty())
+        ImGui::Text(it->second.c_str());
+    }
+  }
 
   ImGui::End();
-}
-
-void Graphics::HierarchyWindow::handleSelectListeners() {
-  // for (auto f : selectListeners) f(selected);
 }
 
 Graphics::HierarchyWindow::HierarchyWindow(
@@ -48,36 +57,70 @@ Graphics::HierarchyWindow::HierarchyWindow(
 void Graphics::HierarchyWindow::handleInput() {}
 
 void Graphics::HierarchyWindow::iterateGraph(const nlohmann::json &json) {
-  std::regex self_regex("ENTITY-", std::regex_constants::ECMAScript |
-                                       std::regex_constants::icase);
+  auto isEntityKey = [](const std::string &key) {
+    return key.rfind("ENTITY-", 0) == 0;
+  };
 
-  // std::cout << json.dump(1) << std::endl;
-  for (auto it = json.begin(); it != json.end(); ++it) {
-    if (it->is_structured()) {
-      if (std::regex_search(it.key(), self_regex)) {
-        std::string name = it.value()["children"]["entity"]["identity"]["name"];
-        std::string id = it.value()["children"]["entity"]["id"];
+  for (const auto &[key, value] : json.items()) {
+    if (!value.is_object()) continue;
 
-        name = name + "##" + id;
-        if (ImGui::TreeNodeEx(name.c_str())) {
-          std::string entityString = it.value()["children"]["entity"]["id"];
-          Graphics::Entity entity;
-          std::stringstream entityStream(entityString);
-          entityStream >> entity;
+    if (isEntityKey(key)) {
+      if (!value.contains("children") || !value["children"].is_object())
+        continue;
 
-          ImGui::Text("LEAF CONTENTS");
+      const auto &children = value["children"];
 
-          // drawNodeTransforms(entity, it.key());
-          if (ImGui::TreeNodeEx(("Children##" + it.key()).c_str())) {
-            iterateGraph(*it);
+      if (!children.contains("entity") || !children["entity"].is_object())
+        continue;
 
-            ImGui::TreePop();
-          }
-          ImGui::TreePop();
+      auto state = getState<std::string>();
+      const auto &entityJSON = children["entity"];
+
+      std::string name = entityJSON.value("identity", nlohmann::json::object())
+                             .value("name", "Unnamed");
+      std::string id = entityJSON.value("id", "");
+
+      bool hasChildren = false;
+      for (const auto &[childKey, childVal] : children.items())
+        if (isEntityKey(childKey)) {
+          hasChildren = true;
+          break;
         }
-      } else {
-        iterateGraph(*it);
+
+      ImGuiTreeNodeFlags flags =
+          ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_SpanAvailWidth;
+
+      if (!hasChildren)
+        flags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen;
+
+      auto it = state->find("selected_entity");
+      if (it == state->end()) state->emplace("selected_entity", "");
+
+      it = state->find("selected_entity");
+
+      if (id == it->second) flags |= ImGuiTreeNodeFlags_Selected;
+
+      std::string nodeLabel = name + "##" + id;
+      bool nodeOpen = ImGui::TreeNodeEx(nodeLabel.c_str(), flags);
+
+      if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen())
+        state->insert_or_assign("selected_entity", name);
+      state->insert_or_assign("selected_entity_id", id);
+
+      if (nodeOpen && hasChildren) {
+        Graphics::Entity entity;
+        std::stringstream entityStream(id);
+        entityStream >> entity;
+
+        // ImGui::Text("LEAF CONTENTS");
+
+        // drawNodeTransforms(entity, it.key());
+        // if (ImGui::TreeNodeEx(("Children##" + it.key()).c_str())) {
+        iterateGraph(children);
+        ImGui::TreePop();
       }
+    } else {
+      iterateGraph(value);
     }
   }
 }
