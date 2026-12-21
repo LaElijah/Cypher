@@ -11,6 +11,7 @@
 #include "FileReader.h"
 #include "FrameBuffer.h"
 #include "GUIChildComponent.h"
+#include "imgui.h"
 // abstract class
 
 namespace Graphics {
@@ -88,13 +89,109 @@ class GUIComponent {
       std::unordered_map<std::string, std::shared_ptr<void>>>();
 };
 
+/**
+ * Inspector Components
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ */
+
+template <typename T>
+class InspectorComponentView : public GUIComponent {
+ public:
+  InspectorComponentView(std::string name) : GUIComponent(name) {};
+
+  void setComponent(const T &comp) { component = comp; }
+  void handleInput() override {};
+  void draw() {
+    std::string type = std::type_index(typeid(T)).name();
+
+    ImGui::Text(("couldn't draw component view for: " + type).c_str());
+  };
+
+  T component{};
+};
+
+template <>
+class InspectorComponentView<Graphics::Transform> : public GUIComponent {
+ public:
+  InspectorComponentView(std::string name) : GUIComponent(name) {};
+
+  // void setComponent(Graphics::Transform &comp) { component = comp; }
+
+  void handleInput() override {};
+  void draw() override {};
+  bool draw(Graphics::Transform &component) {
+    bool changed = false;
+    ImGui::Text("Transform");
+    ImGui::Text(std::to_string(component.position.x).c_str());
+    if (ImGui::Button("MOVE")) {
+      component.position.x += 1;
+      changed = true;
+    }
+
+    return changed;
+  }
+};
+
+template <>
+class InspectorComponentView<Graphics::Identity> : public GUIComponent {
+ public:
+  InspectorComponentView(std::string name) : GUIComponent(name) {};
+
+  //  void setComponent(Graphics::Identity &comp) { component = comp; }
+
+  void handleInput() override {};
+  void draw() override {};
+
+  bool draw(Graphics::Identity &component) {
+    ImGui::Text("IDENTITY");
+    ImGui::Text(component.name.c_str());
+
+    return false;
+  }
+};
+
+/**
+ * Inspector Window
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ */
+
 class InspectorWindow : public GUIComponent {
  public:
-  InspectorWindow(std::string name);
+  InspectorWindow(std::string name,
+                  std::shared_ptr<Graphics::ComponentManager> componentManager);
   void handleInput() override;
   void draw() override;
 
  private:
+  template <typename T>
+  void drawModule(Graphics::Entity selected, T &component);
+
+  std::shared_ptr<Graphics::ComponentManager> COMPONENT_MANAGER;
+
+  static inline std::unordered_map<std::string, std::shared_ptr<void>>
+      componentViews = std::unordered_map<std::string, std::shared_ptr<void>>();
 };
 
 class AssetManagerWindow : public GUIComponent {

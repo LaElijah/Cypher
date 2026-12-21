@@ -14,8 +14,11 @@ using VoidPtr = std::shared_ptr<void>;
 
 class ArchetypeManager {
  public:
+  Graphics::ObjectInfo getEntityComponentTypes(Graphics::Entity entity) {
+    return ENTITY_TYPES.at(entity);
+  }
   template <typename T>
-  T get(Graphics::Entity entity) {
+  T &get(Graphics::Entity entity) {
     return ARCHETYPES.at(ENTITY_TYPES.at(entity).getID())
         ->template get<T>(entity);
   }

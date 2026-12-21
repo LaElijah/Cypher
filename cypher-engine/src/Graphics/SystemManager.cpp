@@ -29,8 +29,8 @@ void Graphics::RenderSystem::loadMesh(Graphics::Entity entity,
       entity, Graphics::Transform(glm::vec3(1.0f)));
 
   componentManager->add<Graphics::MaterialID>(entity, materialID);
-  componentManager->add<Graphics::Identity>(entity,
-                                            Graphics::Identity(info.name));
+  componentManager->add<Graphics::Identity>(
+      entity, Graphics::Identity(info.name, Graphics::OBJECT_TYPE::MESH));
 
   // TODO: Remove transform from scene node definition
   sceneGraph.at("ROOT")->insert(entity, glm::mat4(1.0f), parent);
@@ -48,7 +48,8 @@ void Graphics::RenderSystem::loadModel(Graphics::Entity entity,
                                        std::string name) {
   componentManager->add<Graphics::Transform>(
       entity, Graphics::Transform(glm::vec3(1.0f)));
-  componentManager->add<Graphics::Identity>(entity, Graphics::Identity(name));
+  componentManager->add<Graphics::Identity>(
+      entity, Graphics::Identity(name, Graphics::OBJECT_TYPE::MODEL));
 
   sceneGraph.at("ROOT")->insert(entity, glm::mat4(1.0f), parent);
 }

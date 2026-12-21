@@ -13,7 +13,7 @@ class VoidContainer {
   VoidContainer() { INITIALIZED = false; }
 
   template <typename T>
-  T get(unsigned int index) {
+  T& get(unsigned int index) {
     initialize<T>();
 
     return static_cast<std::vector<T>*>(m_DATA.get())->at(index);

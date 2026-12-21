@@ -50,7 +50,7 @@ class Archetype {
   }
 
   template <typename T>
-  T get(Graphics::Entity entity) {
+  T &get(Graphics::Entity entity) {
     return CONTAINERS.at(std::type_index(typeid(T)).name())
         ->get<T>(ENTITY_INDEX.at(entity));
   }

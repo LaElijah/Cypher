@@ -48,22 +48,11 @@ class RenderSystem : public System<RenderSystem> {
             [this](std::shared_ptr<SceneNode> node, nlohmann::json data) {
               if (node->ENTITY == 0) return nlohmann::json();
 
-              auto transform =
+              data["components"]["transform"] =
                   componentManager->get<Graphics::Transform>(node->ENTITY);
-              auto identity =
+              data["entity"]["identity"] =
                   componentManager->get<Graphics::Identity>(node->ENTITY);
-
-              std::stringstream entity;
-              entity << node->ENTITY;
-
-              data["transform"]["position"]["x"] =
-                  glm::float64(transform.position.x);
-              data["transform"]["position"]["y"] =
-                  glm::float64(transform.position.y);
-              data["transform"]["position"]["z"] =
-                  glm::float64(transform.position.z);
-              data["entity"]["id"] = entity.str();
-              data["entity"]["identity"]["name"] = identity.name;
+              data["entity"]["id"] = node->ENTITY;
 
               return data;
             };

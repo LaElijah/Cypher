@@ -14,6 +14,9 @@ namespace Graphics {
 
 class ComponentManager {
  public:
+  Graphics::ObjectInfo getEntityComponentTypes(Graphics::Entity entity) {
+    return archetypeManager.getEntityComponentTypes(entity);
+  }
   template <typename T>
   Graphics::WideIterator<T> getAllContaining() {
     return archetypeManager.getAllContaining<T>();
@@ -24,7 +27,7 @@ class ComponentManager {
     return archetypeManager.getAllContainingMulti<T...>();  // was missing ...
   }
   template <typename T>
-  T get(Graphics::Entity entity) {
+  T& get(Graphics::Entity entity) {
     return archetypeManager.get<T>(entity);
   }
 

@@ -24,26 +24,58 @@ Graphics::AssetManagerWindow::AssetManagerWindow(std::string name)
 
 void Graphics::AssetManagerWindow::handleInput() {}
 
-Graphics::InspectorWindow::InspectorWindow(std::string name)
-    : GUIComponent(name) {}
+Graphics::InspectorWindow::InspectorWindow(
+    std::string name,
+    std::shared_ptr<Graphics::ComponentManager> componentManager)
+    : GUIComponent(name), COMPONENT_MANAGER(componentManager) {}
 
 void Graphics::InspectorWindow::handleInput() {}
+
+template <typename T>
+void Graphics::InspectorWindow::drawModule(Graphics::Entity entity,
+                                           T &component) {
+  std::string type = std::type_index(typeid(T)).name();
+
+  auto search = componentViews.find(type);
+  if (search == componentViews.end())
+    componentViews.emplace(type, std::make_shared<InspectorComponentView<T>>(
+                                     std::string(Name + type)));
+
+  auto view = std::static_pointer_cast<InspectorComponentView<T>>(
+      componentViews.at(type));
+
+  ImGui::Separator();
+  if (view->draw(component)) COMPONENT_MANAGER->signal<T>(entity);
+  ImGui::Separator();
+}
 
 void Graphics::InspectorWindow::draw() {
   ImGui::Begin(Name.c_str());
 
-  auto hierarchyState = getState<std::string, Graphics::HierarchyWindow>();
+  auto stringState = getState<std::string, Graphics::HierarchyWindow>();
+  auto entityState = getState<Graphics::Entity, Graphics::HierarchyWindow>();
 
+  // TODO: GET ACTUAL DATA FROM JSON
   // Entity Name
-  auto it = hierarchyState->find("selected_entity");
-  if (it != hierarchyState->end() && !it->second.empty()) {
+  auto it = stringState->find("selected_entity");
+  if (it != stringState->end() && !it->second.empty()) {
     if (it->second.compare("1000") != 0) {
-      ImGui::Text(it->second.c_str());
+      auto it = entityState->find("selected_entity_id");
+      if (it != entityState->end() && it->second != 0) {
+        Graphics::Entity selected = it->second;
 
-      // Entity ID
-      it = hierarchyState->find("selected_entity_id");
-      if (it != hierarchyState->end() && !it->second.empty())
-        ImGui::Text(it->second.c_str());
+        Graphics::ObjectInfo objectInfo =
+            COMPONENT_MANAGER->getEntityComponentTypes(selected);
+
+        for (std::string type : objectInfo.getTypes()) {
+          if (std::type_index(typeid(Graphics::Identity)).name() == type)
+            drawModule(selected,
+                       COMPONENT_MANAGER->get<Graphics::Identity>(selected));
+          else if (std::type_index(typeid(Graphics::Transform)).name() == type)
+            drawModule(selected,
+                       COMPONENT_MANAGER->get<Graphics::Transform>(selected));
+        }
+      }
     }
   }
 
@@ -56,7 +88,13 @@ Graphics::HierarchyWindow::HierarchyWindow(
 
 void Graphics::HierarchyWindow::handleInput() {}
 
+bool first = true;
+
 void Graphics::HierarchyWindow::iterateGraph(const nlohmann::json &json) {
+  if (first) std::cout << json.dump(4) << std::endl;
+
+  first = false;
+
   auto isEntityKey = [](const std::string &key) {
     return key.rfind("ENTITY-", 0) == 0;
   };
@@ -73,12 +111,18 @@ void Graphics::HierarchyWindow::iterateGraph(const nlohmann::json &json) {
       if (!children.contains("entity") || !children["entity"].is_object())
         continue;
 
-      auto state = getState<std::string>();
+      auto stringState = getState<std::string>();
+      auto entityState = getState<Graphics::Entity>();
+
       const auto &entityJSON = children["entity"];
 
-      std::string name = entityJSON.value("identity", nlohmann::json::object())
-                             .value("name", "Unnamed");
-      std::string id = entityJSON.value("id", "");
+      auto identity = entityJSON.value("identity", nlohmann::json::object());
+      std::string name = identity.value("name", "Unnamed");
+
+      auto objectType = static_cast<Graphics::OBJECT_TYPE>(
+          identity.value("objectType", Graphics::OBJECT_TYPE::UNDEFINED));
+
+      Graphics::Entity id = entityJSON.value("id", 0);
 
       bool hasChildren = false;
       for (const auto &[childKey, childVal] : children.items())
@@ -93,29 +137,47 @@ void Graphics::HierarchyWindow::iterateGraph(const nlohmann::json &json) {
       if (!hasChildren)
         flags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen;
 
-      auto it = state->find("selected_entity");
-      if (it == state->end()) state->emplace("selected_entity", "");
+      auto nameSearch = stringState->find("selected_entity");
+      if (nameSearch == stringState->end())
+        stringState->emplace("selected_entity", "");
 
-      it = state->find("selected_entity");
+      auto idSearch = entityState->find("selected_entity_id");
+      if (idSearch == entityState->end())
+        entityState->emplace("selected_entity_id", 0);
 
-      if (id == it->second) flags |= ImGuiTreeNodeFlags_Selected;
+      auto nameIt = stringState->find("selected_entity");
+      auto idIt = entityState->find("selected_entity_id");
 
-      std::string nodeLabel = name + "##" + id;
-      bool nodeOpen = ImGui::TreeNodeEx(nodeLabel.c_str(), flags);
+      if ((name == nameIt->second) && (id == idIt->second))
+        flags |= ImGuiTreeNodeFlags_Selected;
 
-      if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen())
-        state->insert_or_assign("selected_entity", name);
-      state->insert_or_assign("selected_entity_id", id);
+      std::string nodeLabel = name + "##" + std::to_string(id);
+
+      std::string treeLabel = " " + nodeLabel;
+
+      switch (objectType) {
+        case Graphics::OBJECT_TYPE::MODEL:
+          treeLabel = ICON_FA_CUBES + treeLabel;
+          break;
+
+        case Graphics::OBJECT_TYPE::MESH:
+          treeLabel = ICON_FA_DRAW_POLYGON + treeLabel;
+          break;
+
+        default:
+          treeLabel = ICON_FA_CUBE + treeLabel;
+      }
+
+      bool nodeOpen = ImGui::TreeNodeEx(treeLabel.c_str(), flags);
+
+      if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) {
+        stringState->insert_or_assign("selected_entity", name);
+        entityState->insert_or_assign("selected_entity_id", id);
+      }
 
       if (nodeOpen && hasChildren) {
-        Graphics::Entity entity;
-        std::stringstream entityStream(id);
-        entityStream >> entity;
+        // Graphics::Entity entity = id;
 
-        // ImGui::Text("LEAF CONTENTS");
-
-        // drawNodeTransforms(entity, it.key());
-        // if (ImGui::TreeNodeEx(("Children##" + it.key()).c_str())) {
         iterateGraph(children);
         ImGui::TreePop();
       }

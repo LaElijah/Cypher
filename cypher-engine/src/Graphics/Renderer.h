@@ -203,8 +203,10 @@ for (Graphics::RenderBatch &batch : batches)
     // TODO: Remove and also addModel should search given dir for the gltf file
     addModel(
         "/home/personal/Projects/Cypher/cypher-launcher/Projects/default/"
+        "models/mic/scene.gltf");
+    addModel(
+        "/home/personal/Projects/Cypher/cypher-launcher/Projects/default/"
         "models/Duck/scene.gltf");
-
     // modelRecords.insert(info.path, meshes);
     // modelCount.at(info.path) = modelCount.at(info.path) + 1;
 
@@ -231,7 +233,8 @@ Graphics::FileReader::getDirectoryContents(std::string("")))));
     GUI->addEditorComponent(new Graphics::AssetManagerWindow("Asset Manager"));
     GUI->addEditorComponent(
         new Graphics::HierarchyWindow("Hierarchy View", getJSON));
-    GUI->addEditorComponent(new Graphics::InspectorWindow("Inspector"));
+    GUI->addEditorComponent(new Graphics::InspectorWindow(
+        "Inspector", SystemManager->getComponentManager()));
 
     GUI->addComponent(new Graphics::TestWindow(std::string("WOAAH")));
     // Initialize End

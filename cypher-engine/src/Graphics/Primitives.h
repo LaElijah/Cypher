@@ -9,9 +9,14 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <nlohmann/json.hpp>
 
 #include "Buffer.h"
 #include "IconsFontAwesome5.h"
+
+namespace glm {
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(vec3, x, y, z)
+}
 
 const unsigned int MAX_COMPONENT_SIZE = 256;
 
@@ -133,10 +138,23 @@ struct RenderBatch {
 
 struct Component {};
 
+enum OBJECT_TYPE { MODEL, MESH, UNDEFINED };
+
+NLOHMANN_JSON_SERIALIZE_ENUM(OBJECT_TYPE, {{MODEL, "MODEL"},
+                                           {MESH, "MESH"},
+                                           {UNDEFINED, "UNDEFINED"}})
+
 struct Identity : public Component {
-  Identity(std::string name) { this->name = name; }
+  Identity() = default;
+  Identity(std::string name, Graphics::OBJECT_TYPE objectType) {
+    this->name = name;
+    this->objectType = objectType;
+  }
 
   std::string name;
+  Graphics::OBJECT_TYPE objectType = UNDEFINED;
+
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(Identity, name, objectType);
 };
 
 struct Renderable : public Component {
@@ -153,11 +171,14 @@ struct Renderable : public Component {
 struct Index : public Component {};
 
 struct Transform : public Component {
+  Transform() = default;
   Transform(glm::vec3 pos) { position = pos; }
 
-  glm::vec3 position;
+  glm::vec3 position = glm::vec3(0.0f);
+  glm::vec3 scale = glm::vec3(0.0f);
   glm::mat4 localTransform = glm::mat4(1.0f);
   bool isDirty = true;
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(Transform, position, scale);
 };
 
 struct RenderComponent : public Component {
