@@ -8,7 +8,6 @@
 #include <string>
 
 #include "ComponentManager.h"
-#include "FileReader.h"
 #include "FrameBuffer.h"
 #include "GUIChildComponent.h"
 #include "imgui.h"
@@ -31,34 +30,19 @@ class GUIComponent {
   virtual void draw() = 0;
   virtual void handleInput() = 0;
 
-  template <typename T, typename Owner>
-  std::shared_ptr<std::unordered_map<std::string, T>> getState() {
-    std::string requestedType = std::type_index(typeid(T)).name();
-    std::string requestedOwner = std::type_index(typeid(Owner)).name();
+  template <typename Owner, typename T>
+  bool setState(std::string key, T component) {
+    auto state = std::static_pointer_cast<std::unordered_map<std::string, T>>(
+        getState<T, Owner>());
 
-    auto state =
-        std::static_pointer_cast<
-            std::unordered_map<std::string, std::shared_ptr<void>>>(
-            managed_state)
-            ->try_emplace(
-                requestedType,
-                std::make_shared<std::unordered_map<
-                    std::string,
-                    std::shared_ptr<std::unordered_map<std::string, T>>>>())
-            .first->second;
-
-    return std::static_pointer_cast<std::unordered_map<
-        std::string, std::shared_ptr<std::unordered_map<std::string, T>>>>(
-               state)
-        ->try_emplace(requestedOwner,
-                      std::make_shared<std::unordered_map<std::string, T>>())
-        .first->second;
+    state->insert_or_assign(key, component);
+    return true;
   }
-
-  template <typename T>
+  template <typename T, typename Owner = GUIComponent>
   std::shared_ptr<std::unordered_map<std::string, T>> getState() {
     std::string requestedType = std::type_index(typeid(T)).name();
-    std::string requestedOwner = std::type_index(typeid(*this)).name();
+
+    std::string requestedOwner = std::type_index((typeid(Owner))).name();
 
     auto state =
         std::static_pointer_cast<
@@ -91,15 +75,6 @@ class GUIComponent {
 
 /**
  * Inspector Components
- *
- *
- *
- *
- *
- *
- *
- *
- *
  *
  *
  */
@@ -163,18 +138,6 @@ class InspectorComponentView<Graphics::Identity> : public GUIComponent {
 /**
  * Inspector Window
  *
- *
- *
- *
- *
- *
- *
- *
- *
- *
- *
- *
- *
  */
 
 class InspectorWindow : public GUIComponent {
@@ -194,13 +157,25 @@ class InspectorWindow : public GUIComponent {
       componentViews = std::unordered_map<std::string, std::shared_ptr<void>>();
 };
 
+/**
+ * Asset Manager
+ */
 class AssetManagerWindow : public GUIComponent {
  public:
   AssetManagerWindow(std::string name);
   void draw() override;
   void handleInput() override;
+
+ private:
+  int displaySetting = 0;
+  void drawResults();
+
+  std::vector<std::filesystem::path> queryResults;
 };
 
+/**
+ * Hierarchy View
+ */
 class HierarchyWindow : public GUIComponent {
  public:
   HierarchyWindow(std::string name,
@@ -216,66 +191,9 @@ class HierarchyWindow : public GUIComponent {
   std::vector<std::function<void(std::string)>> selectListeners;
 };
 
-class TestWindow : public GUIComponent {
- public:
-  TestWindow(std::string name);
-  void draw() override;
-  void handleInput() override;
-};
-
-class FileExplorerWindow : public GUIComponent {
- public:
-  FileExplorerWindow(
-      std::string path, std::shared_ptr<char[]> pathResult,
-      std::shared_ptr<bool> activeState,
-      std::shared_ptr<std::vector<std::filesystem::directory_entry>> files,
-      bool directoriesOnly);
-
-  void draw() override;
-  void handleInput() override;
-
- private:
-  std::string path;
-  std::shared_ptr<char[]> pathResult;
-  std::unique_ptr<char[]> fileNameBuffer;
-  static int windowCount;
-  std::shared_ptr<bool> activeState;
-  std::shared_ptr<std::vector<std::filesystem::directory_entry>> files;
-  bool directoriesOnly;
-};
-
-class ModelWindow : public GUIComponent {
- public:
-  ModelWindow(
-      std::string name,
-      std::shared_ptr<Graphics::ComponentManager> componentManager,
-      std::function<std::pair<bool, nlohmann::json>()> &getJSON,
-      std::function<void(const char *string)> &addModel,
-      std::shared_ptr<std::vector<std::filesystem::directory_entry>> files);
-
-  void draw() override;
-  void handleInput() override;
-
- private:
-  Graphics::ModelView modelView;
-  std::shared_ptr<std::vector<std::filesystem::directory_entry>> files =
-      std::make_shared<std::vector<std::filesystem::directory_entry>>();
-  std::shared_ptr<char[]> directoryBuffer = std::make_unique<char[]>(256);
-  std::function<void(const char *string)> ADD_MODEL;
-  std::function<std::pair<bool, nlohmann::json>()> GET_JSON;
-  int directoryFilter(std::string string);
-  std::shared_ptr<bool> drawExplorer = std::make_shared<bool>(false);
-  Graphics::FileExplorerWindow explorer;
-
-  void drawNodeTransforms(Graphics::Entity entity, std::string key);
-  void iterateGraph(const nlohmann::json &json);
-  nlohmann::json jsonSceneGraph;
-  bool sceneChanged = true;
-  std::unordered_map<std::string, std::shared_ptr<float>> floatPointers;
-  std::set<std::string> usedPointers;
-  std::shared_ptr<Graphics::ComponentManager> COMPONENT_MANAGER;
-};
-
+/**
+ * Scene Window
+ */
 class SceneWindow : public GUIComponent {
  public:
   SceneWindow(std::string name, Graphics::FrameBuffer *sceneBuffer,
@@ -291,25 +209,13 @@ class SceneWindow : public GUIComponent {
   std::vector<std::function<void()>> &postRenderFunctions;
 };
 
-/*
-Project window shows all the loaded assets
-(models, materials, bones, etc) with a folder tree for each asset
-allow for the creation of new folders that represent each model
-and a file explorer window to load new models
-the folder created will be the place where models
-can be loaded from to create new entities
+class TestWindow : public GUIComponent {
+ public:
+  TestWindow(std::string name) : GUIComponent(name) {};
+  void draw() override;
+  void handleInput() override {};
+};
 
-in wide panel mode:
-left hand, the asset folder directory tree
-center, grid list of assets for given model
-
-in grid list
-*/
-// class ProjectWindow
-
-/*
-Inspector Window
-*/
 }  // namespace Graphics
 
 #endif

@@ -1,6 +1,5 @@
 #include <stdexcept>
 #include <iostream>
-#include "FileReader.h"
 #include "ResourceManager.h"
 #include "Shader.h"
 
@@ -14,20 +13,36 @@ void Graphics::ResourceManager::loadModelInfo() {
   std::cout << "Resource Manager modelDirectory: " << modelDirectory
             << std::endl;
   // Get full paths of files in this directory
-  std::vector<std::string> models =
-      Graphics::FileReader::getFiles(modelDirectory);
+  std::vector<std::string> models;
 
+  for (const auto& file : std::filesystem::directory_iterator(modelDirectory)) {
+    if (!file.is_regular_file()) continue;  // check the entry, not `path`
+
+    models.push_back(file.path().string());
+  }
+
+  std::vector<std::string> extensions = {".gltf", ".obj", ".fbx"};
   for (std::string model : models) {
     Graphics::ModelInfo modelInfo;
 
     // Search for main model file, support OBJ, GLTF, FBX
-    std::vector<std::string> modelFiles =
-        Graphics::FileReader::getFiles(model, {"gltf"});
+    std::vector<std::string> modelFiles;
+
+    for (const auto& file : std::filesystem::directory_iterator(model)) {
+      if (!file.is_regular_file()) continue;  // check the entry, not `path`
+
+      // No extensions given = return every file
+      if (extensions.empty() ||
+          std::find(extensions.begin(), extensions.end(),
+                    file.path().extension().string()) != extensions.end())
+        modelFiles.push_back(file.path().string());
+    }
 
     for (std::string filename : modelFiles) {
-      std::pair<std::string, std::string> fileInfo =
-          Graphics::FileReader::getFileExtension(
-              Graphics::FileReader::getFileName(filename));
+      std::filesystem::path filePath = std::filesystem::path(filename);
+
+      std::pair<std::string, std::string> fileInfo = {filePath.stem(),
+                                                      filePath.extension()};
 
       modelInfo.name = fileInfo.first;
       modelInfo.extension = fileInfo.second;
@@ -43,18 +58,23 @@ void Graphics::ResourceManager::loadModelInfo() {
 void Graphics::ResourceManager::loadShaderInfo() {
   std::string directory = projectDir + "/shaders";
 
-  std::vector<std::string> shaders =
-      Graphics::FileReader::getFolders(directory);
+  std::vector<std::string> shaders;
+  for (const auto& file : std::filesystem::directory_iterator(directory))
+    if (file.is_directory()) shaders.push_back(file.path().string());
 
   for (std::string shaderDir : shaders) {
     std::vector<std::string> shaderFiles;  // fresh list for each shader folder
 
     for (const auto& [extension, value] :
          Graphics::ShaderInfo::extensionEnums) {
-      auto search = Graphics::FileReader::getFile(shaderDir, {extension});
+      auto search = std::pair<bool, std::string>{false, ""};
 
-      std::cout << "-EXTENSION CHECK: " << extension << std::endl;
-      std::cout << "-SEARCH CHECK: " << search.second << std::endl;
+      for (const auto& file : std::filesystem::directory_iterator(shaderDir)) {
+        if (std::filesystem::is_regular_file(std::filesystem::status(file)))
+          if (extension == std::filesystem::path(file).extension())
+            search = {true, file.path().string()};
+      }
+
       switch (value) {
         case Graphics::SHADER_FILE_TYPE::VERTEX:
         case Graphics::SHADER_FILE_TYPE::FRAGMENT:
@@ -78,7 +98,8 @@ void Graphics::ResourceManager::loadShaderInfo() {
     }
 
     // Register once, after all files are collected, under the folder name
-    std::string name = Graphics::FileReader::getFileName(shaderDir);  // "debug"
+    std::filesystem::path filePath(shaderDir);
+    std::string name = filePath.filename();
     m_LoadedShaderInfo.emplace(name, Graphics::ShaderInfo(name, shaderFiles));
   }
 }

@@ -21,7 +21,6 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/personal/Projects/Cypher/cypher-engine/src/Core/index.cpp" "cypher-engine/CMakeFiles/Cypher.dir/src/Core/index.cpp.o" "gcc" "cypher-engine/CMakeFiles/Cypher.dir/src/Core/index.cpp.o.d"
   "/home/personal/Projects/Cypher/cypher-engine/src/Graphics/Camera.cpp" "cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Camera.cpp.o" "gcc" "cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Camera.cpp.o.d"
   "/home/personal/Projects/Cypher/cypher-engine/src/Graphics/EntityManager.cpp" "cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/EntityManager.cpp.o" "gcc" "cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/EntityManager.cpp.o.d"
-  "/home/personal/Projects/Cypher/cypher-engine/src/Graphics/FileReader.cpp" "cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.o" "gcc" "cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.o.d"
   "/home/personal/Projects/Cypher/cypher-engine/src/Graphics/FrameBuffer.cpp" "cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FrameBuffer.cpp.o" "gcc" "cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FrameBuffer.cpp.o.d"
   "/home/personal/Projects/Cypher/cypher-engine/src/Graphics/GLFWCanvas.cpp" "cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GLFWCanvas.cpp.o" "gcc" "cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GLFWCanvas.cpp.o.d"
   "/home/personal/Projects/Cypher/cypher-engine/src/Graphics/GUI.cpp" "cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.o" "gcc" "cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.o.d"

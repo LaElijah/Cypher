@@ -5,7 +5,6 @@
 #include <functional>
 
 #include "../../external/GLAD/glad.h"
-#include "FileReader.h"
 #include "FrameBuffer.h"
 #include "GUI.h"
 #include "GUIComponent.h"

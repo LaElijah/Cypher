@@ -83,7 +83,6 @@ set(
     ${SRC_DIR}/Graphics/Camera.cpp
     ${SRC_DIR}/Graphics/GLFWCanvas.cpp
     ${SRC_DIR}/Graphics/Shader.cpp  
-    ${SRC_DIR}/Graphics/FileReader.cpp
     ${SRC_DIR}/Graphics/ResourceManager.cpp 
     ${SRC_DIR}/Graphics/Renderer.cpp
     ${SRC_DIR}/Graphics/GUI.cpp

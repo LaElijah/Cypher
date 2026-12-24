@@ -15,7 +15,7 @@ void Graphics::ShaderInfo::validateShaderSupport(
     const std::vector<std::string>& files) {
   std::set<std::string> uniqueExtensions;
   for (const std::string& file : files) {
-    std::string extension = Graphics::FileReader::getFileExtension(file).second;
+    std::string extension = std::filesystem::path(file).extension();
 
     if (extensionEnums.count(extension) <= 0) {
       throw std::invalid_argument("Unsupported file extension: " + extension +

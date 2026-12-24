@@ -26,8 +26,6 @@ file(REMOVE_RECURSE
   "CMakeFiles/Cypher.dir/src/Graphics/Camera.cpp.o.d"
   "CMakeFiles/Cypher.dir/src/Graphics/EntityManager.cpp.o"
   "CMakeFiles/Cypher.dir/src/Graphics/EntityManager.cpp.o.d"
-  "CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.o"
-  "CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.o.d"
   "CMakeFiles/Cypher.dir/src/Graphics/FrameBuffer.cpp.o"
   "CMakeFiles/Cypher.dir/src/Graphics/FrameBuffer.cpp.o.d"
   "CMakeFiles/Cypher.dir/src/Graphics/GLFWCanvas.cpp.o"

@@ -9,8 +9,7 @@
 #include <sstream>
 #include <string>
 #include <unordered_map>
-
-#include "FileReader.h"
+#include <filesystem>
 
 namespace Graphics {
 
@@ -40,6 +39,7 @@ struct ShaderInfo {
     validateShaderSupport(files);
 
     for (std::string& file : files) {
+      std::filesystem::path filepath;
       ShaderFileData data;
       std::fstream shaderFile;
 
@@ -51,11 +51,9 @@ struct ShaderInfo {
         shaderSource << shaderFile.rdbuf();
         shaderFile.close();
 
-        data.type = extensionEnums
-                        .find(Graphics::FileReader::getFileExtension(
-                                  Graphics::FileReader::getFileName(file))
-                                  .second)
-                        ->second;
+        std::filesystem::path filePath = std::filesystem::path(file);
+
+        data.type = extensionEnums.find(filePath.extension())->second;
 
         data.source = shaderSource.str();
         data.path = std::string(file);

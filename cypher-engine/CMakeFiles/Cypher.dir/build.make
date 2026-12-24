@@ -114,24 +114,10 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Shader.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Cypher.dir/src/Graphics/Shader.cpp.s"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Shader.cpp -o CMakeFiles/Cypher.dir/src/Graphics/Shader.cpp.s
 
-cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
-cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.o: cypher-engine/src/Graphics/FileReader.cpp
-cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.o"
-	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.o -MF CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.o.d -o CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/src/Graphics/FileReader.cpp
-
-cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.i"
-	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/personal/Projects/Cypher/cypher-engine/src/Graphics/FileReader.cpp > CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.i
-
-cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.s"
-	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/personal/Projects/Cypher/cypher-engine/src/Graphics/FileReader.cpp -o CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.s
-
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ResourceManager.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ResourceManager.cpp.o: cypher-engine/src/Graphics/ResourceManager.cpp
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ResourceManager.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ResourceManager.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ResourceManager.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ResourceManager.cpp.o -MF CMakeFiles/Cypher.dir/src/Graphics/ResourceManager.cpp.o.d -o CMakeFiles/Cypher.dir/src/Graphics/ResourceManager.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/src/Graphics/ResourceManager.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ResourceManager.cpp.i: cmake_force
@@ -145,7 +131,7 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ResourceManager.cpp.s: cmake_fo
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.o: cypher-engine/src/Graphics/Renderer.cpp
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.o -MF CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.o.d -o CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Renderer.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.i: cmake_force
@@ -159,7 +145,7 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.s: cmake_force
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.o: cypher-engine/src/Graphics/GUI.cpp
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.o -MF CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.o.d -o CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/src/Graphics/GUI.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.i: cmake_force
@@ -173,7 +159,7 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.s: cmake_force
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FrameBuffer.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FrameBuffer.cpp.o: cypher-engine/src/Graphics/FrameBuffer.cpp
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FrameBuffer.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FrameBuffer.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FrameBuffer.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FrameBuffer.cpp.o -MF CMakeFiles/Cypher.dir/src/Graphics/FrameBuffer.cpp.o.d -o CMakeFiles/Cypher.dir/src/Graphics/FrameBuffer.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/src/Graphics/FrameBuffer.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FrameBuffer.cpp.i: cmake_force
@@ -187,7 +173,7 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FrameBuffer.cpp.s: cmake_force
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIComponent.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIComponent.cpp.o: cypher-engine/src/Graphics/GUIComponent.cpp
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIComponent.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIComponent.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIComponent.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIComponent.cpp.o -MF CMakeFiles/Cypher.dir/src/Graphics/GUIComponent.cpp.o.d -o CMakeFiles/Cypher.dir/src/Graphics/GUIComponent.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/src/Graphics/GUIComponent.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIComponent.cpp.i: cmake_force
@@ -201,7 +187,7 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIComponent.cpp.s: cmake_force
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIChildComponent.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIChildComponent.cpp.o: cypher-engine/src/Graphics/GUIChildComponent.cpp
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIChildComponent.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIChildComponent.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIChildComponent.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIChildComponent.cpp.o -MF CMakeFiles/Cypher.dir/src/Graphics/GUIChildComponent.cpp.o.d -o CMakeFiles/Cypher.dir/src/Graphics/GUIChildComponent.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/src/Graphics/GUIChildComponent.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIChildComponent.cpp.i: cmake_force
@@ -215,7 +201,7 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIChildComponent.cpp.s: cmake_
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/RenderAPI.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/RenderAPI.cpp.o: cypher-engine/src/Graphics/RenderAPI.cpp
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/RenderAPI.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/RenderAPI.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/RenderAPI.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/RenderAPI.cpp.o -MF CMakeFiles/Cypher.dir/src/Graphics/RenderAPI.cpp.o.d -o CMakeFiles/Cypher.dir/src/Graphics/RenderAPI.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/src/Graphics/RenderAPI.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/RenderAPI.cpp.i: cmake_force
@@ -229,7 +215,7 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/RenderAPI.cpp.s: cmake_force
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/EntityManager.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/EntityManager.cpp.o: cypher-engine/src/Graphics/EntityManager.cpp
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/EntityManager.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/EntityManager.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/EntityManager.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/EntityManager.cpp.o -MF CMakeFiles/Cypher.dir/src/Graphics/EntityManager.cpp.o.d -o CMakeFiles/Cypher.dir/src/Graphics/EntityManager.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/src/Graphics/EntityManager.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/EntityManager.cpp.i: cmake_force
@@ -243,7 +229,7 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/EntityManager.cpp.s: cmake_forc
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/SystemManager.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/SystemManager.cpp.o: cypher-engine/src/Graphics/SystemManager.cpp
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/SystemManager.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/SystemManager.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/SystemManager.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/SystemManager.cpp.o -MF CMakeFiles/Cypher.dir/src/Graphics/SystemManager.cpp.o.d -o CMakeFiles/Cypher.dir/src/Graphics/SystemManager.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/src/Graphics/SystemManager.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/SystemManager.cpp.i: cmake_force
@@ -257,7 +243,7 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/SystemManager.cpp.s: cmake_forc
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ModelLoader.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ModelLoader.cpp.o: cypher-engine/src/Graphics/ModelLoader.cpp
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ModelLoader.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ModelLoader.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ModelLoader.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ModelLoader.cpp.o -MF CMakeFiles/Cypher.dir/src/Graphics/ModelLoader.cpp.o.d -o CMakeFiles/Cypher.dir/src/Graphics/ModelLoader.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/src/Graphics/ModelLoader.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ModelLoader.cpp.i: cmake_force
@@ -271,7 +257,7 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ModelLoader.cpp.s: cmake_force
 cypher-engine/CMakeFiles/Cypher.dir/src/Core/index.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/src/Core/index.cpp.o: cypher-engine/src/Core/index.cpp
 cypher-engine/CMakeFiles/Cypher.dir/src/Core/index.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Core/index.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Core/index.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/src/Core/index.cpp.o -MF CMakeFiles/Cypher.dir/src/Core/index.cpp.o.d -o CMakeFiles/Cypher.dir/src/Core/index.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/src/Core/index.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/src/Core/index.cpp.i: cmake_force
@@ -285,7 +271,7 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Core/index.cpp.s: cmake_force
 cypher-engine/CMakeFiles/Cypher.dir/src/Core/Application.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/src/Core/Application.cpp.o: cypher-engine/src/Core/Application.cpp
 cypher-engine/CMakeFiles/Cypher.dir/src/Core/Application.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Core/Application.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/src/Core/Application.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/src/Core/Application.cpp.o -MF CMakeFiles/Cypher.dir/src/Core/Application.cpp.o.d -o CMakeFiles/Cypher.dir/src/Core/Application.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/src/Core/Application.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/src/Core/Application.cpp.i: cmake_force
@@ -299,7 +285,7 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Core/Application.cpp.s: cmake_force
 cypher-engine/CMakeFiles/Cypher.dir/external/GLAD/glad.c.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/external/GLAD/glad.c.o: cypher-engine/external/GLAD/glad.c
 cypher-engine/CMakeFiles/Cypher.dir/external/GLAD/glad.c.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building C object cypher-engine/CMakeFiles/Cypher.dir/external/GLAD/glad.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building C object cypher-engine/CMakeFiles/Cypher.dir/external/GLAD/glad.c.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/external/GLAD/glad.c.o -MF CMakeFiles/Cypher.dir/external/GLAD/glad.c.o.d -o CMakeFiles/Cypher.dir/external/GLAD/glad.c.o -c /home/personal/Projects/Cypher/cypher-engine/external/GLAD/glad.c
 
 cypher-engine/CMakeFiles/Cypher.dir/external/GLAD/glad.c.i: cmake_force
@@ -313,7 +299,7 @@ cypher-engine/CMakeFiles/Cypher.dir/external/GLAD/glad.c.s: cmake_force
 cypher-engine/CMakeFiles/Cypher.dir/external/STB_IMAGE/stb_image.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/external/STB_IMAGE/stb_image.cpp.o: cypher-engine/external/STB_IMAGE/stb_image.cpp
 cypher-engine/CMakeFiles/Cypher.dir/external/STB_IMAGE/stb_image.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/external/STB_IMAGE/stb_image.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/external/STB_IMAGE/stb_image.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/external/STB_IMAGE/stb_image.cpp.o -MF CMakeFiles/Cypher.dir/external/STB_IMAGE/stb_image.cpp.o.d -o CMakeFiles/Cypher.dir/external/STB_IMAGE/stb_image.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/external/STB_IMAGE/stb_image.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/external/STB_IMAGE/stb_image.cpp.i: cmake_force
@@ -327,7 +313,7 @@ cypher-engine/CMakeFiles/Cypher.dir/external/STB_IMAGE/stb_image.cpp.s: cmake_fo
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui.cpp.o: cypher-engine/imgui/imgui.cpp
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui.cpp.o -MF CMakeFiles/Cypher.dir/imgui/imgui.cpp.o.d -o CMakeFiles/Cypher.dir/imgui/imgui.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/imgui/imgui.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui.cpp.i: cmake_force
@@ -341,7 +327,7 @@ cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui.cpp.s: cmake_force
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_demo.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_demo.cpp.o: cypher-engine/imgui/imgui_demo.cpp
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_demo.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_demo.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_demo.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_demo.cpp.o -MF CMakeFiles/Cypher.dir/imgui/imgui_demo.cpp.o.d -o CMakeFiles/Cypher.dir/imgui/imgui_demo.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/imgui/imgui_demo.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_demo.cpp.i: cmake_force
@@ -355,7 +341,7 @@ cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_demo.cpp.s: cmake_force
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_draw.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_draw.cpp.o: cypher-engine/imgui/imgui_draw.cpp
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_draw.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_draw.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_draw.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_draw.cpp.o -MF CMakeFiles/Cypher.dir/imgui/imgui_draw.cpp.o.d -o CMakeFiles/Cypher.dir/imgui/imgui_draw.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/imgui/imgui_draw.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_draw.cpp.i: cmake_force
@@ -369,7 +355,7 @@ cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_draw.cpp.s: cmake_force
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_tables.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_tables.cpp.o: cypher-engine/imgui/imgui_tables.cpp
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_tables.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_tables.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_tables.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_tables.cpp.o -MF CMakeFiles/Cypher.dir/imgui/imgui_tables.cpp.o.d -o CMakeFiles/Cypher.dir/imgui/imgui_tables.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/imgui/imgui_tables.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_tables.cpp.i: cmake_force
@@ -383,7 +369,7 @@ cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_tables.cpp.s: cmake_force
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_widgets.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_widgets.cpp.o: cypher-engine/imgui/imgui_widgets.cpp
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_widgets.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_widgets.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_widgets.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_widgets.cpp.o -MF CMakeFiles/Cypher.dir/imgui/imgui_widgets.cpp.o.d -o CMakeFiles/Cypher.dir/imgui/imgui_widgets.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/imgui/imgui_widgets.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_widgets.cpp.i: cmake_force
@@ -397,7 +383,7 @@ cypher-engine/CMakeFiles/Cypher.dir/imgui/imgui_widgets.cpp.s: cmake_force
 cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_glfw.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_glfw.cpp.o: cypher-engine/imgui/backends/imgui_impl_glfw.cpp
 cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_glfw.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_glfw.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_glfw.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_glfw.cpp.o -MF CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_glfw.cpp.o.d -o CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_glfw.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/imgui/backends/imgui_impl_glfw.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_glfw.cpp.i: cmake_force
@@ -411,7 +397,7 @@ cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_glfw.cpp.s: cmake_
 cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_opengl3.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/flags.make
 cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_opengl3.cpp.o: cypher-engine/imgui/backends/imgui_impl_opengl3.cpp
 cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_opengl3.cpp.o: cypher-engine/CMakeFiles/Cypher.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_opengl3.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_opengl3.cpp.o"
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_opengl3.cpp.o -MF CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_opengl3.cpp.o.d -o CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_opengl3.cpp.o -c /home/personal/Projects/Cypher/cypher-engine/imgui/backends/imgui_impl_opengl3.cpp
 
 cypher-engine/CMakeFiles/Cypher.dir/imgui/backends/imgui_impl_opengl3.cpp.i: cmake_force
@@ -427,7 +413,6 @@ Cypher_OBJECTS = \
 "CMakeFiles/Cypher.dir/src/Graphics/Camera.cpp.o" \
 "CMakeFiles/Cypher.dir/src/Graphics/GLFWCanvas.cpp.o" \
 "CMakeFiles/Cypher.dir/src/Graphics/Shader.cpp.o" \
-"CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.o" \
 "CMakeFiles/Cypher.dir/src/Graphics/ResourceManager.cpp.o" \
 "CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.o" \
 "CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.o" \
@@ -456,7 +441,6 @@ Cypher_EXTERNAL_OBJECTS =
 cypher-engine/Cypher: cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Camera.cpp.o
 cypher-engine/Cypher: cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GLFWCanvas.cpp.o
 cypher-engine/Cypher: cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Shader.cpp.o
-cypher-engine/Cypher: cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/FileReader.cpp.o
 cypher-engine/Cypher: cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/ResourceManager.cpp.o
 cypher-engine/Cypher: cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.o
 cypher-engine/Cypher: cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.o
@@ -487,7 +471,7 @@ cypher-engine/Cypher: /usr/lib/x86_64-linux-gnu/libz.a
 cypher-engine/Cypher: /usr/lib/x86_64-linux-gnu/librt.a
 cypher-engine/Cypher: /usr/lib/x86_64-linux-gnu/libm.so
 cypher-engine/Cypher: cypher-engine/CMakeFiles/Cypher.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Linking CXX executable Cypher"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/personal/Projects/Cypher/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Linking CXX executable Cypher"
 	cd /home/personal/Projects/Cypher/cypher-engine && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/Cypher.dir/link.txt --verbose=$(VERBOSE)
 	cd /home/personal/Projects/Cypher/cypher-engine && /usr/bin/cmake -E copy_if_different /home/personal/Projects/Cypher/cypher-engine/external/IconFontCppHeaders/fa-solid-900.ttf /home/personal/Projects/Cypher/cypher-engine/external/IconFontCppHeaders/fa-regular-400.ttf /home/personal/Projects/Cypher/cypher-engine/external/IconFontCppHeaders/fa-brands-400.ttf /home/personal/Projects/Cypher/cypher-engine
 

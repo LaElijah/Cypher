@@ -223,13 +223,6 @@ for (Graphics::RenderBatch &batch : batches)
         new Graphics::SceneWindow(std::string("Scene"), sceneBuffer,
                                   resizeFunction, PostRenderFunctions));
 
-    /*
-GUI->addEditorComponent(new Graphics::ModelWindow(
-std::string("MODELS"), SystemManager->getComponentManager(), getJSON,
-addModel,
-std::make_shared<std::vector<std::filesystem::directory_entry>>(
-Graphics::FileReader::getDirectoryContents(std::string("")))));
-*/
     GUI->addEditorComponent(new Graphics::AssetManagerWindow("Asset Manager"));
     GUI->addEditorComponent(
         new Graphics::HierarchyWindow("Hierarchy View", getJSON));
