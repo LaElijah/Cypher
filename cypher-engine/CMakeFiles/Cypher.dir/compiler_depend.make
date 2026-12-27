@@ -1771,6 +1771,8 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Core/Application.cpp.o: cypher-engine/sr
   cypher-engine/external/GLAD/glad.h \
   cypher-engine/external/GLAD/khrplatform.h \
   cypher-engine/external/STB_IMAGE/stb_image.h \
+  cypher-engine/src/Graphics/Primitives.h \
+  cypher-engine/src/Graphics/SceneNode.h \
   cypher-engine/src/Graphics/Archetype.h \
   cypher-engine/src/Graphics/ArchetypeManager.h \
   cypher-engine/src/Graphics/Buffer.h \
@@ -3917,6 +3919,8 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GLFWCanvas.cpp.o: cypher-engine
   cypher-engine/imgui/imgui.h \
   cypher-engine/external/GLAD/glad.h \
   cypher-engine/external/GLAD/khrplatform.h \
+  cypher-engine/src/Graphics/Primitives.h \
+  cypher-engine/src/Graphics/SceneNode.h \
   cypher-engine/src/Graphics/Archetype.h \
   cypher-engine/src/Graphics/ArchetypeManager.h \
   cypher-engine/src/Graphics/Buffer.h \
@@ -4500,6 +4504,8 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.o: cypher-engine/src/Gr
   cypher-engine/imgui/imgui_internal.h \
   cypher-engine/external/GLAD/glad.h \
   cypher-engine/external/GLAD/khrplatform.h \
+  cypher-engine/src/Graphics/Primitives.h \
+  cypher-engine/src/Graphics/SceneNode.h \
   cypher-engine/src/Graphics/Archetype.h \
   cypher-engine/src/Graphics/ArchetypeManager.h \
   cypher-engine/src/Graphics/Buffer.h \
@@ -5486,6 +5492,8 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIComponent.cpp.o: cypher-engi
   cypher-engine/imgui/backends/imgui_impl_opengl3.h \
   cypher-engine/imgui/imconfig.h \
   cypher-engine/imgui/imgui.h \
+  cypher-engine/src/Graphics/Primitives.h \
+  cypher-engine/src/Graphics/SceneNode.h \
   cypher-engine/src/Graphics/Archetype.h \
   cypher-engine/src/Graphics/ArchetypeManager.h \
   cypher-engine/src/Graphics/Buffer.h \
@@ -7297,6 +7305,8 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.o: cypher-engine/s
   cypher-engine/external/GLAD/glad.h \
   cypher-engine/external/GLAD/khrplatform.h \
   cypher-engine/external/STB_IMAGE/stb_image.h \
+  cypher-engine/src/Graphics/Primitives.h \
+  cypher-engine/src/Graphics/SceneNode.h \
   cypher-engine/src/Graphics/Archetype.h \
   cypher-engine/src/Graphics/ArchetypeManager.h \
   cypher-engine/src/Graphics/Buffer.h \
@@ -10005,8 +10015,6 @@ cypher-engine/src/Graphics/SystemManager.h:
 
 cypher-engine/src/Graphics/Shader.h:
 
-cypher-engine/src/Graphics/SceneNode.h:
-
 /usr/include/c++/14/bits/ios_base.h:
 
 cypher-engine/src/Graphics/RenderAPI.h:
@@ -10016,6 +10024,8 @@ cypher-engine/src/Graphics/RenderAPI.h:
 cypher-engine/src/Graphics/ObjectInfo.h:
 
 cypher-engine/src/Graphics/GUIChildComponent.h:
+
+cypher-engine/src/Graphics/EntityManager.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/14/include/enqcmdintrin.h:
 
@@ -10973,8 +10983,6 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.o:
 
 _deps/json-src/include/nlohmann/detail/input/json_sax.hpp:
 
-cypher-engine/src/Graphics/EntityManager.h:
-
 /usr/include/c++/14/bits/regex.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/14/include/wmmintrin.h:
@@ -11390,6 +11398,8 @@ cypher-engine/src/Graphics/ResourceManager.h:
 _deps/json-src/include/nlohmann/thirdparty/hedley/hedley_undef.hpp:
 
 cypher-engine/external/IconFontCppHeaders/IconsFontAwesome5.h:
+
+cypher-engine/src/Graphics/SceneNode.h:
 
 /usr/include/x86_64-linux-gnu/bits/setjmp.h:
 

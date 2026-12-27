@@ -1781,6 +1781,8 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Core/Application.cpp.o
  /home/personal/Projects/Cypher/cypher-engine/external/GLAD/glad.h
  /home/personal/Projects/Cypher/cypher-engine/external/GLAD/khrplatform.h
  /home/personal/Projects/Cypher/cypher-engine/external/STB_IMAGE/stb_image.h
+ /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Primitives.h
+ /home/personal/Projects/Cypher/cypher-engine/src/Graphics/SceneNode.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Archetype.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/ArchetypeManager.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Buffer.h
@@ -3932,6 +3934,8 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GLFWCanvas.cpp.o
  /home/personal/Projects/Cypher/cypher-engine/imgui/imgui.h
  /home/personal/Projects/Cypher/cypher-engine/external/GLAD/glad.h
  /home/personal/Projects/Cypher/cypher-engine/external/GLAD/khrplatform.h
+ /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Primitives.h
+ /home/personal/Projects/Cypher/cypher-engine/src/Graphics/SceneNode.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Archetype.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/ArchetypeManager.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Buffer.h
@@ -4516,6 +4520,8 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUI.cpp.o
  /home/personal/Projects/Cypher/cypher-engine/imgui/imgui_internal.h
  /home/personal/Projects/Cypher/cypher-engine/external/GLAD/glad.h
  /home/personal/Projects/Cypher/cypher-engine/external/GLAD/khrplatform.h
+ /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Primitives.h
+ /home/personal/Projects/Cypher/cypher-engine/src/Graphics/SceneNode.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Archetype.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/ArchetypeManager.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Buffer.h
@@ -5504,6 +5510,8 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/GUIComponent.cpp.o
  /home/personal/Projects/Cypher/cypher-engine/imgui/backends/imgui_impl_opengl3.h
  /home/personal/Projects/Cypher/cypher-engine/imgui/imconfig.h
  /home/personal/Projects/Cypher/cypher-engine/imgui/imgui.h
+ /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Primitives.h
+ /home/personal/Projects/Cypher/cypher-engine/src/Graphics/SceneNode.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Archetype.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/ArchetypeManager.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Buffer.h
@@ -7318,6 +7326,8 @@ cypher-engine/CMakeFiles/Cypher.dir/src/Graphics/Renderer.cpp.o
  /home/personal/Projects/Cypher/cypher-engine/external/GLAD/glad.h
  /home/personal/Projects/Cypher/cypher-engine/external/GLAD/khrplatform.h
  /home/personal/Projects/Cypher/cypher-engine/external/STB_IMAGE/stb_image.h
+ /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Primitives.h
+ /home/personal/Projects/Cypher/cypher-engine/src/Graphics/SceneNode.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Archetype.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/ArchetypeManager.h
  /home/personal/Projects/Cypher/cypher-engine/src/Graphics/Buffer.h

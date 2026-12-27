@@ -64,64 +64,119 @@ void Graphics::SceneWindow::handleInput() {
 }
 
 // Asset Manager /////////////////////////
-Graphics::AssetManagerWindow::AssetManagerWindow(std::string name)
-    : GUIComponent(name) {}
+Graphics::AssetManagerWindow::AssetManagerWindow(std::string name,
+                                                 std::string projectPath)
+    : GUIComponent(name), PROJECT_PATH(projectPath) {}
 
 void Graphics::AssetManagerWindow::handleInput() {}
 
+std::vector<Graphics::AssetManagerWindow::AssetEntry>
+Graphics::AssetManagerWindow::getProjectAssets(std::filesystem::path path) {
+  std::vector<Graphics::AssetManagerWindow::AssetEntry> dirs;
+
+  if (std::filesystem::is_directory(path)) {
+    for (const auto &dirEntry :
+         std::filesystem::recursive_directory_iterator(path)) {
+      if (dirEntry.is_regular_file()) {
+        AssetEntry asset;
+        asset.path = dirEntry.path();
+
+        asset.name = asset.path.stem();
+
+        if (AssetTypes.count(asset.path.extension()) == 0) {
+          asset.type = UNDEFINED;
+
+        } else {
+          asset.type = AssetTypes.at(asset.path.extension());
+          dirs.push_back(asset);
+        }
+      }
+    }
+  }
+  return dirs;
+}
+
+void Graphics::AssetManagerWindow::drawProjectDirectory(
+    std::filesystem::path path) {
+  if (std::filesystem::is_directory(path)) {
+    for (const auto &dirEntry : std::filesystem::directory_iterator(path)) {
+      if (dirEntry.is_directory()) {
+        bool isOpen = ImGui::TreeNodeEx(
+            dirEntry.path().filename().c_str(),
+            ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_SpanAvailWidth);
+
+        if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) {
+          ASSETS.clear();
+
+          for (const auto &dirEntry :
+               std::filesystem::directory_iterator(dirEntry.path())) {
+            AssetEntry asset;
+            asset.path = dirEntry.path();
+            asset.name = asset.path.stem();
+
+            if (AssetTypes.count(asset.path.extension()) == 0) {
+              asset.type = UNDEFINED;
+
+            } else {
+              asset.type = AssetTypes.at(asset.path.extension());
+            }
+
+            ASSETS.push_back(asset);
+
+            for (const auto &dirEntry :
+                 std::filesystem::directory_iterator(dirEntry.path())) {
+              if (!dirEntry.is_regular_file()) continue;
+              AssetEntry asset;
+              asset.path = dirEntry.path();
+              asset.name = asset.path.stem();
+
+              if (AssetTypes.count(asset.path.extension()) == 0) {
+                asset.type = UNDEFINED;
+
+              } else {
+                asset.type = AssetTypes.at(asset.path.extension());
+              }
+
+              ASSETS.push_back(asset);
+            }
+          }
+        }
+
+        if (isOpen) {
+          drawProjectDirectory(dirEntry.path());
+          ImGui::TreePop();
+        }
+      }
+    }
+  }
+}
+
 void Graphics::AssetManagerWindow::draw() {
+  // Get File Data
+
+  // std::vector<std::string> projectDirectoriesTopLevel =
+  // getProjectDirectory();
+
+  std::vector<AssetEntry> data;
+
   ImGui::Begin(
       Name.c_str(), 0,
       ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
 
-  // --- LEFT PANE: SIDEBAR DIRECTORY TREE ---
   ImGui::BeginChild("SidebarTree", ImVec2(240, 0),
                     ImGuiChildFlags_Borders | ImGuiChildFlags_ResizeX);
 
-  /*
-  // Root node
-  ImGuiTreeNodeFlags rootFlags = ImGuiTreeNodeFlags_DefaultOpen |
-  ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_SpanAvailWidth; if
-  (rootPath == selectedFolder) rootFlags |= ImGuiTreeNodeFlags_Selected;
-
-  bool rootOpen = ImGui::TreeNodeEx(rootPath.string().c_str(), rootFlags, "%s",
-  rootPath.filename().string().c_str()); if (ImGui::IsItemClicked() &&
-  !ImGui::IsItemToggledOpen()) { SelectFolder(rootPath);
+  if (ImGui::Selectable("All Models")) {
+    ASSETS.clear();
   }
-  if (rootOpen) {
-      DrawDirectoryTree(rootPath);
-      ImGui::TreePop();
+  if (ImGui::Selectable("All Materials")) {
+    ASSETS.clear();
   }
 
-  ImGui::EndChild();
+  // FILTER HERE
 
-  ImGui::SameLine();
-
-  // --- RIGHT PANE: SELECTED FOLDER CONTENTS ---
-  ImGui::BeginChild("FolderContents", ImVec2(0, 0), ImGuiChildFlags_Border);
-
-  ImGui::TextDisabled("Path: %s", selectedFolder.string().c_str());
   ImGui::Separator();
-
-  for (const auto& entry : folderContents) {
-      std::string name = entry.path().filename().string();
-      bool isDir = entry.is_directory();
-
-      // Prefix or icon placeholder
-      std::string label = (isDir ? "[DIR]  " : "[FILE] ") + name;
-
-      if (ImGui::Selectable(label.c_str(), false,
-  ImGuiSelectableFlags_AllowDoubleClick)) { if (isDir &&
-  ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left)) {
-              SelectFolder(entry.path());
-              break; // Break immediately because folderContents was just
-  cleared/rebuilt
-          }
-      }
-  }
-
-
-  */
+  drawProjectDirectory(PROJECT_PATH);
 
   ImGui::EndChild();
 
@@ -130,10 +185,8 @@ void Graphics::AssetManagerWindow::draw() {
 
   ImGui::BeginChild("Assets");
   if (ImGui::Button("Line"))
-    displaySetting = 0;  // TODO: Add enum to editor namespace
-  if (ImGui::Button("Small")) displaySetting = 1;
-
-  ImGui::Text("Context");
+    displaySetting = LINE;  // TODO: Add enum to editor namespace
+  if (ImGui::Button("Small")) displaySetting = SMALL;
 
   drawResults();
 
@@ -145,16 +198,44 @@ void Graphics::AssetManagerWindow::draw() {
 void Graphics::AssetManagerWindow::drawResults() {
   ImGui::BeginChild("Asset Query", ImVec2(0, 0), ImGuiChildFlags_Borders);
 
+  float iconSize = 0.0f;
+
   switch (displaySetting) {
     case 1:
-      if (ImGui::IsItemActive()) break;
 
-    default:  // Default case, fall through to case 0 (Lines)
-    case 0:
-      ImGui::Text("File");
-      if (ImGui::IsItemActive())
-        setState<Graphics::GUIComponent>("dragging", "path");
-      break;
+    case 0:  // Default case, fall through to (Lines)
+    default:
+      iconSize = 1.0f;
+
+      for (AssetEntry asset : ASSETS) {
+        if (asset.type == UNDEFINED) continue;
+
+        std::string assetPath = asset.path.string();
+        std::string label;
+
+        ImGui::PushID(assetPath.c_str());
+
+        switch (asset.type) {
+          case MODEL:
+          default:
+            label = std::string(ICON_FA_CUBES) + " " + asset.name.string();
+
+            ImGui::Selectable(label.c_str());
+            if (ImGui::IsItemHovered()) {
+              ImGui::BeginTooltip();
+              ImGui::SetTooltip(asset.path.string().c_str());
+              ImGui::EndTooltip();
+            }
+        }
+        if (ImGui::BeginDragDropSource()) {
+          ImGui::SetDragDropPayload("NEW_ASSET", asset.path.c_str(),
+                                    asset.path.string().size() + 1);
+
+          ImGui::TextUnformatted(asset.name.c_str());
+          ImGui::EndDragDropSource();
+        }
+        ImGui::PopID();
+      }
   }
 
   ImGui::EndChild();
@@ -192,11 +273,10 @@ void Graphics::InspectorWindow::draw() {
   auto stringState = getState<std::string, Graphics::HierarchyWindow>();
   auto entityState = getState<Graphics::Entity, Graphics::HierarchyWindow>();
 
-  // TODO: GET ACTUAL DATA FROM JSON
   // Entity Name
   auto it = stringState->find("selected_entity");
   if (it != stringState->end() && !it->second.empty()) {
-    if (it->second.compare("1000") != 0) {
+    if (it->second.compare("0") != 0) {
       auto it = entityState->find("selected_entity_id");
       if (it != entityState->end() && it->second != 0) {
         Graphics::Entity selected = it->second;
@@ -221,8 +301,9 @@ void Graphics::InspectorWindow::draw() {
 
 // Hierarchy Window ///////////////////////////////
 Graphics::HierarchyWindow::HierarchyWindow(
-    std::string name, std::function<std::pair<bool, nlohmann::json>()> &getJSON)
-    : GUIComponent(name), GET_JSON(getJSON) {}
+    std::string name, std::function<std::pair<bool, nlohmann::json>()> &getJSON,
+    std::shared_ptr<Graphics::SceneNode> root)
+    : GUIComponent(name), GET_JSON(getJSON), SCENE_ROOT(root) {}
 
 void Graphics::HierarchyWindow::handleInput() {}
 
@@ -249,8 +330,8 @@ void Graphics::HierarchyWindow::iterateGraph(const nlohmann::json &json) {
       if (!children.contains("entity") || !children["entity"].is_object())
         continue;
 
-      auto stringState = getState<std::string>();
-      auto entityState = getState<Graphics::Entity>();
+      auto stringState = getState<std::string, HierarchyWindow>();
+      auto entityState = getState<Graphics::Entity, HierarchyWindow>();
 
       const auto &entityJSON = children["entity"];
 
@@ -269,8 +350,9 @@ void Graphics::HierarchyWindow::iterateGraph(const nlohmann::json &json) {
           break;
         }
 
-      ImGuiTreeNodeFlags flags =
-          ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_SpanAvailWidth;
+      ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_OpenOnArrow |
+                                 ImGuiTreeNodeFlags_SpanAvailWidth |
+                                 ImGuiTreeNodeFlags_DrawLinesToNodes;
 
       if (!hasChildren)
         flags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen;
@@ -313,6 +395,52 @@ void Graphics::HierarchyWindow::iterateGraph(const nlohmann::json &json) {
         setState<HierarchyWindow>("selected_entity_id", id);
       }
 
+      if (ImGui::BeginDragDropSource()) {
+        ImGui::SetDragDropPayload("ENTITY", &id, sizeof(id));
+        ImGui::Text("%s", name.c_str());
+        ImGui::EndDragDropSource();
+      }
+
+      if (ImGui::BeginDragDropTarget()) {
+        bool above =
+            ImGui::GetMousePos().y <
+            (ImGui::GetItemRectMin().y + ImGui::GetItemRectMax().y) * 0.5f;
+
+        if (const ImGuiPayload *payload =
+                ImGui::AcceptDragDropPayload("ENTITY")) {
+          auto dropped = *static_cast<const Graphics::Entity *>(payload->Data);
+          std::cout << "DROPPED ENTITY: " << dropped
+                    << (above ? " ABOVE " : " BELOW ") << id << std::endl;
+
+          SCENE_ROOT->reparent(dropped, id);
+        }
+        if (const ImGuiPayload *payload =
+                ImGui::AcceptDragDropPayload("NEW_ASSET")) {
+          std::cout << "DROPPED ASSET: "
+                    << static_cast<const char *>(payload->Data)
+                    << (above ? " ABOVE " : " BELOW ") << id << std::endl;
+        }
+        ImGui::EndDragDropTarget();
+      }
+
+      /*
+      if (ImGui::BeginDragDropTarget())
+      {
+        if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("ASSET"))
+        {
+
+        }
+        else if (const ImGuiPayload* payload =
+      ImGui::AcceptDragDropPayload("ENTITY"))
+        {
+          Graphics::Entity droppedEntity = *static_cast<const
+      Graphics::Entity*>(payload->Data);
+
+        }
+      }
+
+      */
+
       if (nodeOpen && hasChildren) {
         // Graphics::Entity entity = id;
 
@@ -331,19 +459,47 @@ void Graphics::HierarchyWindow::drawNode() {
   iterateGraph(json);
 }
 
+void Graphics::HierarchyWindow::rootDrop() {
+  if (!ImGui::BeginDragDropTarget()) return;
+
+  if (const ImGuiPayload *payload = ImGui::AcceptDragDropPayload("ENTITY")) {
+    auto dropped = *static_cast<const Graphics::Entity *>(payload->Data);
+    std::cout << "DROPPED ENTITY ON ROOT: " << dropped << std::endl;
+
+    std::cout << "SCENE ROOT ENTITY: " << SCENE_ROOT->ENTITY << std::endl;
+    SCENE_ROOT->reparent(dropped, 0);
+  }
+  if (const ImGuiPayload *payload = ImGui::AcceptDragDropPayload("NEW_ASSET")) {
+    std::cout << "DROPPED ASSET ON ROOT: "
+              << static_cast<const char *>(payload->Data) << std::endl;
+  }
+  ImGui::EndDragDropTarget();
+}
+
 void Graphics::HierarchyWindow::draw() {
   ImGui::Begin(Name.c_str());
 
-  if (ImGui::TreeNode("Scene")) {
+  bool isOpen = ImGui::TreeNodeEx("Scene", ImGuiTreeNodeFlags_DrawLinesToNodes);
+
+  rootDrop();
+
+  if (isOpen) {
     drawNode();
     ImGui::TreePop();
   }
+
+  ImVec2 empty = ImGui::GetContentRegionAvail();
+  empty.x = std::max(empty.x, 1.0f);
+  empty.y = std::max(empty.y, ImGui::GetFrameHeight());
+  ImGui::Dummy(empty);
+  rootDrop();
+
   ImGui::End();
 }
+
 /**
  * Test Window
  */
-
 void Graphics::TestWindow::draw() {
   ImGui::Begin(Name.c_str());
 

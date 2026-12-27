@@ -138,10 +138,11 @@ struct RenderBatch {
 
 struct Component {};
 
-enum OBJECT_TYPE { MODEL, MESH, UNDEFINED };
+enum OBJECT_TYPE { MODEL, MESH, MATERIAL, UNDEFINED };
 
 NLOHMANN_JSON_SERIALIZE_ENUM(OBJECT_TYPE, {{MODEL, "MODEL"},
                                            {MESH, "MESH"},
+                                           {MATERIAL, "MATERIAL"},
                                            {UNDEFINED, "UNDEFINED"}})
 
 struct Identity : public Component {

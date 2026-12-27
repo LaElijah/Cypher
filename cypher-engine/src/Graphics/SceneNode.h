@@ -44,6 +44,25 @@ class SceneNode {
     entities.at(entity).lock()->dirty = true;
   }
 
+  void reparent(Graphics::Entity entity, Graphics::Entity newParent) {
+    std::shared_ptr<SceneNode> node = entities.at(entity).lock();
+
+    // Detach from the old parent
+    if (node->PARENT == 0)
+      root.erase(entity);
+    else if (validate(node->PARENT))
+      entities.at(node->PARENT).lock()->children.erase(entity);
+
+    // Attach to the new parent
+    if (newParent == 0)
+      root.emplace(entity, node);
+    else
+      entities.at(newParent).lock()->children.emplace(entity, node);
+
+    node->PARENT = newParent;
+    node->dirty = true;
+  }
+
   nlohmann::json traverse_postorder(
       std::shared_ptr<SceneNode> node,
       std::function<nlohmann::json(std::shared_ptr<SceneNode> node,
@@ -146,7 +165,6 @@ class SceneNode {
                 << std::endl;
       return;
     }
-
     // Is the parent the root
     else if (parent == 0) {
       root.insert(std::make_pair(entity, node));
@@ -158,20 +176,18 @@ class SceneNode {
       entities.at(parent).lock()->children.insert(std::make_pair(entity, node));
       entities.insert(std::make_pair(entity, weak));
       return;
-    }
-
-    else {
+    } else {
       std::cout << "PARENT NOT FOUND IN SCENE" << std::endl;
       return;
     }
 
-    entities.insert(std::make_pair(entity, weak));
+    // entities.insert(std::make_pair(entity, weak));
   }
 
   bool dirty = true;
   glm::mat4 globalTransform;
-  size_t ENTITY;
-  size_t PARENT;
+  Graphics::Entity ENTITY;
+  Graphics::Entity PARENT;
 
  protected:
   std::unordered_map<Graphics::Entity, std::shared_ptr<SceneNode>> children;

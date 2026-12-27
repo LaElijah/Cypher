@@ -168,6 +168,11 @@ class SystemManager {
   std::vector<Graphics::RenderDrawData> &getDrawList() {
     return renderSystem.drawList;
   }
+
+  std::shared_ptr<Graphics::SceneNode> getSceneRoot() {
+    return renderSystem.sceneGraph.at("ROOT");
+  };
+
   std::pair<bool, nlohmann::json> getJSONGraph() {
     return renderSystem.getJSONGraph();
   };

@@ -11,6 +11,7 @@
 #include "FrameBuffer.h"
 #include "GUIChildComponent.h"
 #include "imgui.h"
+#include "./SceneNode.h"
 // abstract class
 
 namespace Graphics {
@@ -162,13 +163,28 @@ class InspectorWindow : public GUIComponent {
  */
 class AssetManagerWindow : public GUIComponent {
  public:
-  AssetManagerWindow(std::string name);
+  AssetManagerWindow(std::string name, std::string projectPath);
   void draw() override;
   void handleInput() override;
 
  private:
-  int displaySetting = 0;
+  enum DISPLAY { LINE, SMALL, MEDIUM, BIG };
+  DISPLAY displaySetting = LINE;
   void drawResults();
+  std::string PROJECT_PATH;
+  struct AssetEntry {
+    std::filesystem::path path;
+    Graphics::OBJECT_TYPE type;
+    std::filesystem::path name;
+  };
+  std::vector<AssetEntry> ASSETS;
+  void drawProjectDirectory(std::filesystem::path path);
+
+  std::string selectedPath;
+
+  std::unordered_map<std::string, Graphics::OBJECT_TYPE> AssetTypes{
+      {".obj", MODEL}, {".gltf", MODEL}};
+  std::vector<AssetEntry> getProjectAssets(std::filesystem::path path);
 
   std::vector<std::filesystem::path> queryResults;
 };
@@ -179,14 +195,18 @@ class AssetManagerWindow : public GUIComponent {
 class HierarchyWindow : public GUIComponent {
  public:
   HierarchyWindow(std::string name,
-                  std::function<std::pair<bool, nlohmann::json>()> &getJSON);
+                  std::function<std::pair<bool, nlohmann::json>()> &getJSON,
+                  std::shared_ptr<Graphics::SceneNode> root);
   void draw() override;
   void handleInput() override;
+
+  std::shared_ptr<Graphics::SceneNode> SCENE_ROOT;
 
  private:
   void drawNode();
   void iterateGraph(const nlohmann::json &json);
-  void handleSelectListeners();
+  void rootDrop();
+
   std::function<std::pair<bool, nlohmann::json>()> &GET_JSON;
   std::vector<std::function<void(std::string)>> selectListeners;
 };

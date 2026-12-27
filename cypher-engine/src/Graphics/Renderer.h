@@ -33,13 +33,15 @@ class Renderer {
   Renderer(std::shared_ptr<Graphics::GLFWCanvas> canvas);
 
   template <typename T>
-  Renderer(std::shared_ptr<Graphics::GLFWCanvas> canvas,
+  Renderer(nlohmann::json projectPath,
+           std::shared_ptr<Graphics::GLFWCanvas> canvas,
            std::shared_ptr<Graphics::Camera> camera,
            std::shared_ptr<Graphics::GUI> gui,
            std::shared_ptr<Graphics::SystemManager> systemManager,
            std::shared_ptr<Graphics::ResourceManager> resourceManager,
            Graphics::RenderAPI<T> &api)
-      : Canvas(canvas),
+      : PROJECT_PATH(projectPath["DirectoryPath"]),
+        Canvas(canvas),
         Camera(camera),
         GUI(gui),
         SystemManager(systemManager),
@@ -53,6 +55,8 @@ class Renderer {
     std::cout << "STARTING" << std::endl;
     run(api);
   }
+
+  std::string PROJECT_PATH;
 
   std::shared_ptr<Graphics::ResourceManager> getResourceManager();
   std::shared_ptr<Graphics::GLFWCanvas> getCanvas();
@@ -223,9 +227,10 @@ for (Graphics::RenderBatch &batch : batches)
         new Graphics::SceneWindow(std::string("Scene"), sceneBuffer,
                                   resizeFunction, PostRenderFunctions));
 
-    GUI->addEditorComponent(new Graphics::AssetManagerWindow("Asset Manager"));
     GUI->addEditorComponent(
-        new Graphics::HierarchyWindow("Hierarchy View", getJSON));
+        new Graphics::AssetManagerWindow("Asset Manager", PROJECT_PATH));
+    GUI->addEditorComponent(new Graphics::HierarchyWindow(
+        "Hierarchy View", getJSON, SystemManager->getSceneRoot()));
     GUI->addEditorComponent(new Graphics::InspectorWindow(
         "Inspector", SystemManager->getComponentManager()));
 

@@ -47,8 +47,9 @@ void Core::GLFWApplication::startImpl(std::string path) {
           new Graphics::GLFWCanvas(resolution, Camera, GUI));
 
   // Starts renderer on construction
-  Graphics::Renderer renderer = Graphics::Renderer(
-      Canvas, Camera, GUI, SystemManager, ResourceManager, renderAPI);
+  Graphics::Renderer renderer =
+      Graphics::Renderer(projectData, Canvas, Camera, GUI, SystemManager,
+                         ResourceManager, renderAPI);
 
   Graphics::World world;
 }
