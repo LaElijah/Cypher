@@ -59,6 +59,34 @@ void Graphics::GUI::initialize(GLFWwindow *window) {
                                icons_ranges);
 }
 
+void Graphics::GUI::drawDockSpace() {
+  ImGuiViewport *viewport = ImGui::GetMainViewport();
+  ImGuiID dockspace = ImGui::GetID("EditorDockSpace");
+
+  // Only build the default layout if there isn't a saved one in imgui.ini
+  if (ImGui::DockBuilderGetNode(dockspace) == nullptr) {
+    ImGui::DockBuilderAddNode(dockspace, ImGuiDockNodeFlags_DockSpace);
+    ImGui::DockBuilderSetNodeSize(dockspace, viewport->WorkSize);
+
+    ImGuiID center = dockspace;
+    ImGuiID left = ImGui::DockBuilderSplitNode(center, ImGuiDir_Left, 0.20f,
+                                               nullptr, &center);
+    ImGuiID right = ImGui::DockBuilderSplitNode(center, ImGuiDir_Right, 0.25f,
+                                                nullptr, &center);
+    ImGuiID bottom = ImGui::DockBuilderSplitNode(center, ImGuiDir_Down, 0.30f,
+                                                 nullptr, &center);
+
+    // Names must match the ones passed to addEditorComponent()
+    ImGui::DockBuilderDockWindow("Hierarchy View", left);
+    ImGui::DockBuilderDockWindow("Inspector", right);
+    ImGui::DockBuilderDockWindow("Asset Manager", bottom);
+    ImGui::DockBuilderDockWindow("Scene", center);
+    ImGui::DockBuilderFinish(dockspace);
+  }
+
+  ImGui::DockSpaceOverViewport(dockspace, viewport);
+}
+
 void Graphics::GUI::drawGUI() {
   // Change so that it checks if fullscreen isnt enabled and gui enabled
   ImGui_ImplOpenGL3_NewFrame();
@@ -68,6 +96,7 @@ void Graphics::GUI::drawGUI() {
   // editor components
 
   if (WINDOWED) {
+    drawDockSpace();
     for (std::pair<std::string, Graphics::GUIComponent *> component :
          EditorComponents) {
       component.second->draw();

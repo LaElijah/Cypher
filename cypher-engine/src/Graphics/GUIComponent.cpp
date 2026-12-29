@@ -140,21 +140,24 @@ void Graphics::AssetManagerWindow::drawProjectDirectory(
 
             ASSETS.push_back(asset);
 
-            for (const auto &dirEntry :
-                 std::filesystem::directory_iterator(dirEntry.path())) {
-              if (!dirEntry.is_regular_file()) continue;
-              AssetEntry asset;
-              asset.path = dirEntry.path();
-              asset.name = asset.path.stem();
+            if (dirEntry.is_directory())
+            {
+              for (const auto &dirEntry :
+                   std::filesystem::directory_iterator(dirEntry.path())) {
+                if (!dirEntry.is_regular_file()) continue;
+                AssetEntry asset;
+                asset.path = dirEntry.path();
+                asset.name = asset.path.stem();
 
-              if (AssetTypes.count(asset.path.extension()) == 0) {
-                asset.type = UNDEFINED;
+                if (AssetTypes.count(asset.path.extension()) == 0) {
+                  asset.type = UNDEFINED;
 
-              } else {
-                asset.type = AssetTypes.at(asset.path.extension());
+                } else {
+                  asset.type = AssetTypes.at(asset.path.extension());
+                }
+
+                ASSETS.push_back(asset);
               }
-
-              ASSETS.push_back(asset);
             }
           }
         }
@@ -170,9 +173,6 @@ void Graphics::AssetManagerWindow::drawProjectDirectory(
 
 void Graphics::AssetManagerWindow::draw() {
   // Get File Data
-
-  // std::vector<std::string> projectDirectoriesTopLevel =
-  // getProjectDirectory();
 
   std::vector<AssetEntry> data;
 

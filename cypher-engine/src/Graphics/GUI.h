@@ -44,6 +44,7 @@ class GUI {
   bool isEnabled();
 
   void initialize(GLFWwindow *window);
+  void drawDockSpace();
   void addComponent(Graphics::GUIComponent *);
   void addEditorComponent(Graphics::GUIComponent *);
   void handleInputs();
