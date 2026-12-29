@@ -120,101 +120,96 @@ for (Graphics::RenderBatch &batch : batches)
       return SystemManager->getJSONGraph();
     };
 
-    std::function<void(const char *path)> addModel = [&renderAPI,
-                                                      this](const char *path) {
-      // TODO: Rename to meshInfo and
-      // create modelInfo as a struct with a
-      // vector of meshInfo
-      Graphics::ModelInfo info;
-      info.path = path;
+    std::function<Graphics::Entity(const char *path, Graphics::Entity parent)>
+        addModel = [&renderAPI, this](const char *path,
+                                      Graphics::Entity parent = 0) {
+          // TODO: Rename to meshInfo and
+          // create modelInfo as a struct with a
+          // vector of meshInfo
+          Graphics::ModelInfo info;
+          info.path = path;
 
-      Graphics::Entity modelEntity;
+          Graphics::Entity modelEntity;
 
-      std::vector<Graphics::ModelInfo> meshInfoList;
-      auto modelLoader = SystemManager->getResourceManager();
-      // Is there a model? if not, load vertices into buffe
-      // Basic setup for a model
+          std::vector<Graphics::ModelInfo> meshInfoList;
+          auto modelLoader = SystemManager->getResourceManager();
+          // Is there a model? if not, load vertices into buffe
+          // Basic setup for a model
 
-      int meshIndex = 0;
+          int meshIndex = 0;
 
-      Graphics::Entity parent = 0;
+          if (!modelLoader->isModelLoaded(info.path)) {
+            auto model = modelLoader->load(info);
+            modelEntity = SystemManager->createModel(model->info.name, parent);
+            std::cout << "Model Name: " << model->info.name << std::endl;
+            for (Graphics::Mesh &mesh : model->meshes) {
+              std::shared_ptr<Graphics::BufferRecord> vRecord =
+                  renderAPI.insert(
+                      mesh.vertices.data(),
+                      mesh.vertices.size() * sizeof(Graphics::Vertex),
+                      "vertices");
 
-      if (!modelLoader->isModelLoaded(info.path)) {
-        auto model = modelLoader->load(info);
-        modelEntity = SystemManager->createModel(model->info.name, parent);
-        std::cout << "Model Name: " << model->info.name << std::endl;
-        for (Graphics::Mesh &mesh : model->meshes) {
-          std::shared_ptr<Graphics::BufferRecord> vRecord = renderAPI.insert(
-              mesh.vertices.data(),
-              mesh.vertices.size() * sizeof(Graphics::Vertex), "vertices");
+              std::shared_ptr<Graphics::BufferRecord> iRecord =
+                  renderAPI.insert(mesh.indices.data(),
+                                   mesh.indices.size() * sizeof(unsigned int),
+                                   "indices");
+              ModelInfo meshInfo = ModelInfo();
 
-          std::shared_ptr<Graphics::BufferRecord> iRecord = renderAPI.insert(
-              mesh.indices.data(), mesh.indices.size() * sizeof(unsigned int),
-              "indices");
-          ModelInfo meshInfo = ModelInfo();
+              meshInfo.meshIndex = meshIndex;
+              meshInfo.name = mesh.name;
+              meshInfo.path = path;
 
-          meshInfo.meshIndex = meshIndex;
-          meshInfo.name = mesh.name;
-          meshInfo.path = path;
+              std::stringstream ss;
 
-          std::stringstream ss;
+              ss << info.path << "-" << meshIndex;
 
-          ss << info.path << "-" << meshIndex;
+              Graphics::Material material;
 
-          Graphics::Material material;
+              for (auto texture : mesh.textureInfo) {
+                // TODO: Switch texture info
+                // type to enum
+                if (texture.type == "texture_diffuse") {
+                  material.diffuseMap = texture;
+                }
+                /*
+            switch (texture.type)
+                case "diffuse":
+                    material->diffuseMap = texture;
+                    break;
+                    */
+              }
 
-          for (auto texture : mesh.textureInfo) {
-            // TODO: Switch texture info
-            // type to enum
-            if (texture.type == "texture_diffuse") {
-              material.diffuseMap = texture;
+              Graphics::MaterialID materialID =
+                  modelLoader->saveMaterial(material);
+
+              modelLoader->saveDefaultMaterial(ss.str(), material);
+
+              modelLoader->storeMeshRecords(ss.str(), vRecord, iRecord);
+
+              meshInfoList.push_back(meshInfo);
+
+              ++meshIndex;
+              SystemManager->createMesh(meshInfo, materialID, modelEntity);
             }
-            /*
-        switch (texture.type)
-            case "diffuse":
-                material->diffuseMap = texture;
-                break;
-                */
+
+            modelLoader->storeModelInfo(info.path, meshInfoList);
+          } else {
+            for (Graphics::ModelInfo savedInfo :
+                 modelLoader->getModelInfo(path)) {
+              modelEntity = SystemManager->createModel(
+                  modelLoader->load(info)->info.name, parent);
+              std::stringstream currentss;
+              currentss << info.path << "-" << info.meshIndex;
+
+              Graphics::MaterialID materialID = modelLoader->saveMaterial(
+                  modelLoader->getDefaultMaterial(currentss.str()));
+              SystemManager->createMesh(savedInfo, materialID, modelEntity);
+            }
           }
 
-          Graphics::MaterialID materialID = modelLoader->saveMaterial(material);
+          return modelEntity;
+        };
 
-          modelLoader->saveDefaultMaterial(ss.str(), material);
-
-          modelLoader->storeMeshRecords(ss.str(), vRecord, iRecord);
-
-          meshInfoList.push_back(meshInfo);
-
-          ++meshIndex;
-          SystemManager->createMesh(meshInfo, materialID, modelEntity);
-        }
-
-        modelLoader->storeModelInfo(info.path, meshInfoList);
-      } else {
-        for (Graphics::ModelInfo savedInfo : modelLoader->getModelInfo(path)) {
-          modelEntity = SystemManager->createModel(
-              modelLoader->load(info)->info.name, parent);
-          std::stringstream currentss;
-          currentss << info.path << "-" << info.meshIndex;
-
-          Graphics::MaterialID materialID = modelLoader->saveMaterial(
-              modelLoader->getDefaultMaterial(currentss.str()));
-          SystemManager->createMesh(savedInfo, materialID, modelEntity);
-        }
-      }
-    };
-
-    // TODO: Remove and also addModel should search given dir for the gltf file
-    addModel(
-        "/home/personal/Projects/Cypher/cypher-launcher/Projects/default/"
-        "models/mic/scene.gltf");
-    addModel(
-        "/home/personal/Projects/Cypher/cypher-launcher/Projects/default/"
-        "models/Duck/scene.gltf");
-    // modelRecords.insert(info.path, meshes);
-    // modelCount.at(info.path) = modelCount.at(info.path) + 1;
-
-    // ImGuiIO &io = GUI->getIO();
     Graphics::FrameBuffer *sceneBuffer = new Graphics::FrameBuffer(1920, 1080);
 
     std::function<void(float, float)> resizeFunction =
@@ -223,14 +218,14 @@ for (Graphics::RenderBatch &batch : batches)
           updateWindow(width, height);
         };
 
-    GUI->addEditorComponent(
-        new Graphics::SceneWindow(std::string("Scene"), sceneBuffer,
-                                  resizeFunction, PostRenderFunctions));
+    GUI->addEditorComponent(new Graphics::SceneWindow(
+        std::string("Scene"), sceneBuffer, resizeFunction, PostRenderFunctions,
+        addModel));
 
-    GUI->addEditorComponent(
-        new Graphics::AssetManagerWindow("Asset Manager", PROJECT_PATH));
+    GUI->addEditorComponent(new Graphics::AssetManagerWindow(
+        "Asset Manager", PROJECT_PATH, addModel));
     GUI->addEditorComponent(new Graphics::HierarchyWindow(
-        "Hierarchy View", getJSON, SystemManager->getSceneRoot()));
+        "Hierarchy View", getJSON, SystemManager->getSceneRoot(), addModel));
     GUI->addEditorComponent(new Graphics::InspectorWindow(
         "Inspector", SystemManager->getComponentManager()));
 

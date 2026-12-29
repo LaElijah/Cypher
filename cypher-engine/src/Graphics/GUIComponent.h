@@ -163,7 +163,10 @@ class InspectorWindow : public GUIComponent {
  */
 class AssetManagerWindow : public GUIComponent {
  public:
-  AssetManagerWindow(std::string name, std::string projectPath);
+  AssetManagerWindow(
+      std::string name, std::string projectPath,
+      std::function<Graphics::Entity(const char *path, Graphics::Entity entity)>
+          &addModel);
   void draw() override;
   void handleInput() override;
 
@@ -177,6 +180,9 @@ class AssetManagerWindow : public GUIComponent {
     Graphics::OBJECT_TYPE type;
     std::filesystem::path name;
   };
+
+  std::function<Graphics::Entity(const char *path, Graphics::Entity entity)>
+      &ADD_MODEL;
   std::vector<AssetEntry> ASSETS;
   void drawProjectDirectory(std::filesystem::path path);
 
@@ -194,9 +200,12 @@ class AssetManagerWindow : public GUIComponent {
  */
 class HierarchyWindow : public GUIComponent {
  public:
-  HierarchyWindow(std::string name,
-                  std::function<std::pair<bool, nlohmann::json>()> &getJSON,
-                  std::shared_ptr<Graphics::SceneNode> root);
+  HierarchyWindow(
+      std::string name,
+      std::function<std::pair<bool, nlohmann::json>()> &getJSON,
+      std::shared_ptr<Graphics::SceneNode> root,
+      std::function<Graphics::Entity(const char *path, Graphics::Entity entity)>
+          &addModel);
   void draw() override;
   void handleInput() override;
 
@@ -207,6 +216,8 @@ class HierarchyWindow : public GUIComponent {
   void iterateGraph(const nlohmann::json &json);
   void rootDrop();
 
+  std::function<Graphics::Entity(const char *path, Graphics::Entity entity)>
+      &ADD_MODEL;
   std::function<std::pair<bool, nlohmann::json>()> &GET_JSON;
   std::vector<std::function<void(std::string)>> selectListeners;
 };
@@ -216,9 +227,12 @@ class HierarchyWindow : public GUIComponent {
  */
 class SceneWindow : public GUIComponent {
  public:
-  SceneWindow(std::string name, Graphics::FrameBuffer *sceneBuffer,
-              std::function<void(float, float)> &resizeFunction,
-              std::vector<std::function<void()>> &functionStorage);
+  SceneWindow(
+      std::string name, Graphics::FrameBuffer *sceneBuffer,
+      std::function<void(float, float)> &resizeFunction,
+      std::vector<std::function<void()>> &functionStorage,
+      std::function<Graphics::Entity(const char *path, Graphics::Entity parent)>
+          &addModel);
 
   void draw() override;
   void handleInput() override;
@@ -227,6 +241,8 @@ class SceneWindow : public GUIComponent {
   Graphics::FrameBuffer *SceneBuffer;
   std::function<void(float, float)> &resizeWindow;
   std::vector<std::function<void()>> &postRenderFunctions;
+  std::function<Graphics::Entity(const char *path, Graphics::Entity entity)>
+      &ADD_MODEL;
 };
 
 class TestWindow : public GUIComponent {

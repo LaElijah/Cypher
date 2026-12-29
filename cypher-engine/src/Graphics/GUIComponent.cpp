@@ -23,14 +23,15 @@ std::string Graphics::GUIComponent::getName() { return Name; }
 Graphics::SceneWindow::SceneWindow(
     std::string name, Graphics::FrameBuffer *sceneBuffer,
     std::function<void(float, float)> &resizeFunction,
-    std::vector<std::function<void()>> &functionStorage)
+    std::vector<std::function<void()>> &functionStorage,
+    std::function<Graphics::Entity(const char *path, Graphics::Entity parent)>
+        &addModel)
     : resizeWindow(resizeFunction),
       postRenderFunctions(functionStorage),
-      GUIComponent(name) {
+      GUIComponent(name),
+      ADD_MODEL(addModel) {
   Name = name;
   SceneBuffer = sceneBuffer;
-  resizeWindow = resizeFunction;
-  postRenderFunctions = functionStorage;
 }
 
 void Graphics::SceneWindow::draw() {
@@ -50,6 +51,20 @@ void Graphics::SceneWindow::draw() {
 
   ImGui::End();
 
+  /*
+  if (ImGui::BeginDragDropTarget())
+  {
+
+            if (const ImGuiPayload *payload =
+                ImGui::AcceptDragDropPayload("NEW_ASSET")) {
+                  newEntity = ADD_MODEL(static_cast<const char
+  *>(payload->Data), 0);
+                }
+    ImGui::EndDragDropTarget();
+  }
+
+  */
+
   // I dont want to resize the buffer before im done
   // rendering so I want to defer it to my
   // post rendering queue, it has no params
@@ -64,9 +79,11 @@ void Graphics::SceneWindow::handleInput() {
 }
 
 // Asset Manager /////////////////////////
-Graphics::AssetManagerWindow::AssetManagerWindow(std::string name,
-                                                 std::string projectPath)
-    : GUIComponent(name), PROJECT_PATH(projectPath) {}
+Graphics::AssetManagerWindow::AssetManagerWindow(
+    std::string name, std::string projectPath,
+    std::function<Graphics::Entity(const char *path, Graphics::Entity entity)>
+        &addModel)
+    : GUIComponent(name), PROJECT_PATH(projectPath), ADD_MODEL(addModel) {}
 
 void Graphics::AssetManagerWindow::handleInput() {}
 
@@ -302,8 +319,13 @@ void Graphics::InspectorWindow::draw() {
 // Hierarchy Window ///////////////////////////////
 Graphics::HierarchyWindow::HierarchyWindow(
     std::string name, std::function<std::pair<bool, nlohmann::json>()> &getJSON,
-    std::shared_ptr<Graphics::SceneNode> root)
-    : GUIComponent(name), GET_JSON(getJSON), SCENE_ROOT(root) {}
+    std::shared_ptr<Graphics::SceneNode> root,
+    std::function<Graphics::Entity(const char *path, Graphics::Entity parent)>
+        &addModel)
+    : GUIComponent(name),
+      GET_JSON(getJSON),
+      SCENE_ROOT(root),
+      ADD_MODEL(addModel) {}
 
 void Graphics::HierarchyWindow::handleInput() {}
 
@@ -409,16 +431,16 @@ void Graphics::HierarchyWindow::iterateGraph(const nlohmann::json &json) {
         if (const ImGuiPayload *payload =
                 ImGui::AcceptDragDropPayload("ENTITY")) {
           auto dropped = *static_cast<const Graphics::Entity *>(payload->Data);
-          std::cout << "DROPPED ENTITY: " << dropped
-                    << (above ? " ABOVE " : " BELOW ") << id << std::endl;
-
           SCENE_ROOT->reparent(dropped, id);
         }
         if (const ImGuiPayload *payload =
                 ImGui::AcceptDragDropPayload("NEW_ASSET")) {
+          Graphics::Entity newEntity;
           std::cout << "DROPPED ASSET: "
                     << static_cast<const char *>(payload->Data)
                     << (above ? " ABOVE " : " BELOW ") << id << std::endl;
+
+          newEntity = ADD_MODEL(static_cast<const char *>(payload->Data), id);
         }
         ImGui::EndDragDropTarget();
       }
@@ -472,6 +494,7 @@ void Graphics::HierarchyWindow::rootDrop() {
   if (const ImGuiPayload *payload = ImGui::AcceptDragDropPayload("NEW_ASSET")) {
     std::cout << "DROPPED ASSET ON ROOT: "
               << static_cast<const char *>(payload->Data) << std::endl;
+    ADD_MODEL(static_cast<const char *>(payload->Data), 0);
   }
   ImGui::EndDragDropTarget();
 }
