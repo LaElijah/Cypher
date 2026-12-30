@@ -18,10 +18,10 @@ namespace Core {
  */
 template <typename T>
 class Application {
- public:
-  void init() { static_cast<T*>(this)->initImpl(); }
+public:
+    void init() { static_cast<T*>(this)->initImpl(); }
 
-  void start(std::string path) { static_cast<T*>(this)->startImpl(path); }
+    void start(std::string path) { static_cast<T*>(this)->startImpl(path); }
 };
 
 /**
@@ -30,12 +30,12 @@ class Application {
  * functionality according to Application interface.
  */
 class GLFWApplication : public Application<GLFWApplication> {
- public:
-  void initImpl();
+public:
+    void initImpl();
 
-  // Starts the application
-  void startImpl(std::string path);
+    // Starts the application
+    void startImpl(std::string path);
 };
-}  // namespace Core
+} // namespace Core
 
 #endif

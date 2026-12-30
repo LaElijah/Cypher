@@ -5,35 +5,40 @@
 #include <functional>
 
 #include "../../external/GLAD/glad.h"
-#include "FrameBuffer.h"
-#include "GUI.h"
-#include "GUIComponent.h"
-#include "RenderAPI.h"
-#include "ResourceManager.h"
-#include "Shader.h"
+#include "./apis/FrameBuffer.h"
+#include "../Editor/GUI.h"
+#include "../Editor/GUIComponent.h"
+#include "./apis/RenderAPI.h"
+#include "./state/ResourceManager.h"
+#include "./apis/Shader.h"
 #include "backends/imgui_impl_glfw.h"
 #include "backends/imgui_impl_opengl3.h"
 #include "imgui.h"
 
-void Graphics::Renderer::updateWindow(float width, float height) {
-  Canvas->resizeViewport(width, height);
-  Camera->setAspectRatio(width / height);
+namespace Graphics {
+void Renderer::updateWindow(float width, float height)
+{
+    Canvas->resizeViewport(width, height);
+    Camera->setAspectRatio(width / height);
 }
 
-std::shared_ptr<Graphics::ResourceManager>
-Graphics::Renderer::getResourceManager() {
-  return ResourceManager;
+std::shared_ptr<ResourceManager>
+Renderer::getResourceManager()
+{
+    return ResourceManager;
 }
 
-std::shared_ptr<Graphics::GLFWCanvas> Graphics::Renderer::getCanvas() {
-  return Canvas;
+std::shared_ptr<GLFWCanvas> Renderer::getCanvas()
+{
+    return Canvas;
 }
 
-std::shared_ptr<Graphics::Camera> Graphics::Renderer::getCamera() {
-  return Camera;
+std::shared_ptr<Camera> Renderer::getCamera()
+{
+    return Camera;
 }
 
-std::shared_ptr<Graphics::GUI> Graphics::Renderer::getGUI() { return GUI; }
+std::shared_ptr<Editor::GUI> Renderer::getGUI() { return GUI; }
 
 // have different "modes" under some identifier key
 // like a string naming it, or ma
@@ -46,60 +51,64 @@ std::shared_ptr<Graphics::GUI> Graphics::Renderer::getGUI() { return GUI; }
 // Move to canvas
 bool toggleWindowPressed = false;
 
-void Graphics::Renderer::processInput(GLFWwindow *window) {
-  if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
-    Canvas->releaseMouse();
-    GUI->enable();
-    Camera->disableCamera();
-  }
-
-  if (glfwGetKey(window, GLFW_KEY_F) == GLFW_PRESS && !toggleWindowPressed) {
-    int width;
-    int height;
-
-    glfwGetWindowSize(window, &width, &height);
-
-    GUI->toggleWindow();
-    // Canvas->toggleDecoration();
-    if (!GUI->isWindowed()) {
-      updateWindow(width, height);
-
-      Canvas->captureMouse();
-      GUI->disable();
-      Camera->enableCamera();
-    } else {
-      Canvas->releaseMouse();
-      GUI->enable();
-      Camera->disableCamera();
+void Renderer::processInput(GLFWwindow* window)
+{
+    if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
+        Canvas->releaseMouse();
+        GUI->enable();
+        Camera->disableCamera();
     }
 
-    toggleWindowPressed = true;
-  } else if (glfwGetKey(window, GLFW_KEY_F) == GLFW_RELEASE) {
-    toggleWindowPressed = false;
-  }
+    if (glfwGetKey(window, GLFW_KEY_F) == GLFW_PRESS && !toggleWindowPressed) {
+        int width;
+        int height;
 
-  if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS) Camera->resetPosition();
+        glfwGetWindowSize(window, &width, &height);
 
-  if (glfwGetKey(window, GLFW_KEY_C) == GLFW_PRESS)
-    glfwSetWindowShouldClose(window, true);
+        GUI->toggleWindow();
+        // Canvas->toggleDecoration();
+        if (!GUI->isWindowed()) {
+            updateWindow(width, height);
 
-  if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
-    Camera->processKeyboard(Graphics::Direction::FORWARDS,
-                            Canvas->getDeltaTime());
+            Canvas->captureMouse();
+            GUI->disable();
+            Camera->enableCamera();
+        } else {
+            Canvas->releaseMouse();
+            GUI->enable();
+            Camera->disableCamera();
+        }
 
-  if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
-    Camera->processKeyboard(Graphics::Direction::LEFT, Canvas->getDeltaTime());
+        toggleWindowPressed = true;
+    } else if (glfwGetKey(window, GLFW_KEY_F) == GLFW_RELEASE) {
+        toggleWindowPressed = false;
+    }
 
-  if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
-    Camera->processKeyboard(Graphics::Direction::BACKWARDS,
-                            Canvas->getDeltaTime());
+    if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)
+        Camera->resetPosition();
 
-  if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
-    Camera->processKeyboard(Graphics::Direction::RIGHT, Canvas->getDeltaTime());
+    if (glfwGetKey(window, GLFW_KEY_C) == GLFW_PRESS)
+        glfwSetWindowShouldClose(window, true);
 
-  if (glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS)
-    Camera->processKeyboard(Graphics::Direction::UP, Canvas->getDeltaTime());
+    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
+        Camera->processKeyboard(Direction::FORWARDS,
+            Canvas->getDeltaTime());
 
-  if (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS)
-    Camera->processKeyboard(Graphics::Direction::DOWN, Canvas->getDeltaTime());
+    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
+        Camera->processKeyboard(Direction::LEFT, Canvas->getDeltaTime());
+
+    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
+        Camera->processKeyboard(Direction::BACKWARDS,
+            Canvas->getDeltaTime());
+
+    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
+        Camera->processKeyboard(Direction::RIGHT, Canvas->getDeltaTime());
+
+    if (glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS)
+        Camera->processKeyboard(Direction::UP, Canvas->getDeltaTime());
+
+    if (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS)
+        Camera->processKeyboard(Direction::DOWN, Canvas->getDeltaTime());
 }
+
+} // namespace Graphics

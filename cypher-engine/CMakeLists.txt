@@ -10,6 +10,8 @@ project(Cypher)
 
 include(FetchContent)
 set(SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src)
+set(SRC_DIR_GRAPHICS ${SRC_DIR}/Graphics)
+set(SRC_DIR_EDITOR ${SRC_DIR}/Editor)
 set(EXTERNAL_DIR ${CMAKE_CURRENT_SOURCE_DIR}/external)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
@@ -78,21 +80,27 @@ FetchContent_Declare(
 )
 
 
+
 set(
-    SOURCE_FILES 
-    ${SRC_DIR}/Graphics/Camera.cpp
-    ${SRC_DIR}/Graphics/GLFWCanvas.cpp
-    ${SRC_DIR}/Graphics/Shader.cpp  
-    ${SRC_DIR}/Graphics/ResourceManager.cpp 
+    SOURCE_FILES_GRAPHICS
+    ${SRC_DIR}/Graphics/state/Camera.cpp
+    ${SRC_DIR}/Graphics/apis/GLFWCanvas.cpp
+    ${SRC_DIR}/Graphics/apis/Shader.cpp  
+    ${SRC_DIR}/Graphics/state/ResourceManager.cpp 
     ${SRC_DIR}/Graphics/Renderer.cpp
-    ${SRC_DIR}/Graphics/GUI.cpp
-    ${SRC_DIR}/Graphics/FrameBuffer.cpp
-    ${SRC_DIR}/Graphics/GUIComponent.cpp
-    ${SRC_DIR}/Graphics/GUIChildComponent.cpp
-    ${SRC_DIR}/Graphics/RenderAPI.cpp
-    ${SRC_DIR}/Graphics/EntityManager.cpp
-    ${SRC_DIR}/Graphics/SystemManager.cpp
-    ${SRC_DIR}/Graphics/ModelLoader.cpp
+    ${SRC_DIR}/Graphics/apis/FrameBuffer.cpp
+    ${SRC_DIR}/Graphics/apis/RenderAPI.cpp
+    ${SRC_DIR}/Graphics/systems/EntityManager.cpp
+    ${SRC_DIR}/Graphics/systems/SystemManager.cpp
+    ${SRC_DIR}/Graphics/state/ModelLoader.cpp
+)
+
+set(SOURCE_FILES_EDITOR
+    ${SRC_DIR}/Editor/GUIComponent.cpp
+    ${SRC_DIR}/Editor/GUI.cpp
+)
+
+set(SOURCE_FILES_CORE
     ${SRC_DIR}/Core/index.cpp
     ${SRC_DIR}/Core/Application.cpp
 )
@@ -116,7 +124,9 @@ FetchContent_MakeAvailable(imgui)
 
 add_executable(
     Cypher
-    ${SOURCE_FILES}
+    ${SOURCE_FILES_GRAPHICS}
+    ${SOURCE_FILES_CORE}
+    ${SOURCE_FILES_EDITOR}
     ${GLAD_SOURCE_FILES}
     ${STB_IMAGE_SOURCE_FILES}
     ${IMGUI_SOURCE_FILES} 

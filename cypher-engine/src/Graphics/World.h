@@ -3,9 +3,9 @@
 namespace Graphics {
 
 class World {
- public:
-  World() {}
+public:
+    World() { }
 
- private:
+private:
 };
-}  // namespace Graphics
+} // namespace Graphics
